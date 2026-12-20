@@ -1,0 +1,4 @@
+10.0.0.5 - - [26/Nov/2026:10:01:02 +0000] "GET / HTTP/1.1" 200 512 "-" "artex-enrich/1.0"
+10.0.0.5 - - [26/Nov/2026:10:01:03 +0000] "GET /admin HTTP/1.1" 404 12 "-" "Mozilla/5.0 (spa-api-recon)"
+10.0.0.6 - - [26/Nov/2026:10:01:04 +0000] "GET /zzz-nonexistent-xyz123 HTTP/1.1" 404 12 "-" "Mozilla/5.0"
+10.0.0.7 - - [26/Nov/2026:10:01:05 +0000] "GET /zz9911b/c.php?h=host_a_p1&t=v10 HTTP/1.1" 200 2 "-" "Mozilla/5.0"

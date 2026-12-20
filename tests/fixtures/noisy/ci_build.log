@@ -1,0 +1,803 @@
+Run actions/checkout@v4
+Run actions/setup-python@v5
+2026-12-20T09:00:00.291000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:00.510000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:00.746000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:00.954000Z Compiling src/lib.rs
+2026-12-20T09:00:01.137000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:01.339000Z Collecting pytest>=8.0
+2026-12-20T09:00:01.434000Z Compiling src/lib.rs
+2026-12-20T09:00:01.615000Z > webpack --mode production
+2026-12-20T09:00:01.835000Z Successfully installed build done
+2026-12-20T09:00:02.196000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:02.472000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:02.565000Z Compiling src/lib.rs
+2026-12-20T09:00:02.794000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:02.823000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:03.104000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:03.487000Z Successfully installed build done
+2026-12-20T09:00:03.654000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:03.851000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:03.940000Z > webpack --mode production
+2026-12-20T09:00:04.068000Z tests/test_app.py::test_case_19 PASSED
+2026-12-20T09:00:04.338000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:04.696000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:04.960000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:05.251000Z tests/test_app.py::test_case_23 PASSED
+2026-12-20T09:00:05.497000Z Collecting pytest>=8.0
+2026-12-20T09:00:05.638000Z > webpack --mode production
+2026-12-20T09:00:05.855000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:06.127000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:06.265000Z Successfully installed build done
+2026-12-20T09:00:06.354000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:06.502000Z tests/test_app.py::test_case_30 PASSED
+2026-12-20T09:00:06.745000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:07.141000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:07.212000Z > webpack --mode production
+2026-12-20T09:00:07.318000Z Compiling src/lib.rs
+2026-12-20T09:00:07.486000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:07.730000Z > webpack --mode production
+2026-12-20T09:00:07.822000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:08.018000Z tests/test_app.py::test_case_38 PASSED
+2026-12-20T09:00:08.078000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:08.262000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:08.291000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:08.542000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:08.635000Z tests/test_app.py::test_case_43 PASSED
+2026-12-20T09:00:08.761000Z Successfully installed build done
+2026-12-20T09:00:08.896000Z > webpack --mode production
+2026-12-20T09:00:09.051000Z > webpack --mode production
+2026-12-20T09:00:09.212000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:09.302000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:09.612000Z > webpack --mode production
+2026-12-20T09:00:09.841000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:10.174000Z Collecting pytest>=8.0
+2026-12-20T09:00:10.546000Z Compiling src/lib.rs
+2026-12-20T09:00:10.627000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:11Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:11.105000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:11.474000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:11.522000Z tests/test_app.py::test_case_57 PASSED
+2026-12-20T09:00:11.562000Z Compiling src/lib.rs
+2026-12-20T09:00:11.791000Z Compiling src/lib.rs
+2026-12-20T09:00:12.080000Z Compiling src/lib.rs
+2026-12-20T09:00:12.107000Z Successfully installed build done
+2026-12-20T09:00:12.418000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:12.714000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:13.077000Z Successfully installed build done
+2026-12-20T09:00:13.160000Z Collecting pytest>=8.0
+2026-12-20T09:00:13.214000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:13.477000Z > webpack --mode production
+2026-12-20T09:00:13.620000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:13.914000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:13.981000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:14.281000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:14.378000Z tests/test_app.py::test_case_72 PASSED
+2026-12-20T09:00:14.705000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:14.848000Z Successfully installed build done
+2026-12-20T09:00:14.911000Z tests/test_app.py::test_case_75 PASSED
+2026-12-20T09:00:14.967000Z tests/test_app.py::test_case_76 PASSED
+2026-12-20T09:00:15.256000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:15.600000Z Compiling src/lib.rs
+2026-12-20T09:00:15.638000Z Successfully installed build done
+2026-12-20T09:00:15.725000Z tests/test_app.py::test_case_80 PASSED
+2026-12-20T09:00:15.746000Z Successfully installed build done
+2026-12-20T09:00:15.791000Z Compiling src/lib.rs
+2026-12-20T09:00:15.896000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:16.030000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:16.207000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:16.245000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:16.511000Z Compiling src/lib.rs
+2026-12-20T09:00:16.680000Z Successfully installed build done
+2026-12-20T09:00:17.044000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:17.277000Z Successfully installed build done
+2026-12-20T09:00:17.434000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:17.761000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:18.010000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:18.103000Z Compiling src/lib.rs
+2026-12-20T09:00:18.483000Z Successfully installed build done
+2026-12-20T09:00:18.811000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:18.850000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:18.972000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:19.109000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:19.196000Z > webpack --mode production
+2026-12-20T09:00:19.552000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:19.690000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:19.921000Z > webpack --mode production
+2026-12-20T09:00:20.125000Z Compiling src/lib.rs
+2026-12-20T09:00:20.194000Z tests/test_app.py::test_case_105 PASSED
+2026-12-20T09:00:20.342000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:20.379000Z > webpack --mode production
+2026-12-20T09:00:20.662000Z tests/test_app.py::test_case_108 PASSED
+2026-12-20T09:00:21.013000Z Successfully installed build done
+2026-12-20T09:00:21.350000Z Compiling src/lib.rs
+2026-12-20T09:00:21.616000Z Compiling src/lib.rs
+2026-12-20T09:00:21.920000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:22.157000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:22.464000Z tests/test_app.py::test_case_114 PASSED
+2026-12-20T09:00:22.543000Z Successfully installed build done
+2026-12-20T09:00:22.679000Z tests/test_app.py::test_case_116 PASSED
+2026-12-20T09:00:22.945000Z Successfully installed build done
+2026-12-20T09:00:23.330000Z Successfully installed build done
+2026-12-20T09:00:23.528000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:23.766000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:23.813000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:24.179000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:24.414000Z Collecting pytest>=8.0
+2026-12-20T09:00:24.777000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:25.153000Z tests/test_app.py::test_case_125 PASSED
+2026-12-20T09:00:25.215000Z Successfully installed build done
+2026-12-20T09:00:25.428000Z Compiling src/lib.rs
+2026-12-20T09:00:25.797000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:25.817000Z Compiling src/lib.rs
+2026-12-20T09:00:26.206000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:26.387000Z tests/test_app.py::test_case_131 PASSED
+2026-12-20T09:00:26.686000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:27.076000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:27.260000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:27.412000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:27.673000Z > webpack --mode production
+2026-12-20T09:00:27.811000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:28.055000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:28.084000Z > webpack --mode production
+2026-12-20T09:00:28.156000Z Successfully installed build done
+2026-12-20T09:00:28.512000Z > webpack --mode production
+2026-12-20T09:00:28.850000Z Successfully installed build done
+2026-12-20T09:00:29.052000Z Collecting pytest>=8.0
+2026-12-20T09:00:29.145000Z Compiling src/lib.rs
+2026-12-20T09:00:29.243000Z Successfully installed build done
+2026-12-20T09:00:29.354000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:29.459000Z tests/test_app.py::test_case_147 PASSED
+2026-12-20T09:00:29.482000Z tests/test_app.py::test_case_148 PASSED
+2026-12-20T09:00:29.503000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:29.716000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:30.083000Z > webpack --mode production
+2026-12-20T09:00:30.152000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:30.188000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:30.278000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:30.384000Z Compiling src/lib.rs
+2026-12-20T09:00:30.721000Z Collecting pytest>=8.0
+2026-12-20T09:00:30.809000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:31.077000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:31.350000Z Collecting pytest>=8.0
+2026-12-20T09:00:31.631000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:31.753000Z Collecting pytest>=8.0
+2026-12-20T09:00:32.102000Z Collecting pytest>=8.0
+2026-12-20T09:00:32.391000Z Successfully installed build done
+2026-12-20T09:00:32.586000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:32.621000Z > webpack --mode production
+2026-12-20T09:00:32.792000Z tests/test_app.py::test_case_166 PASSED
+2026-12-20T09:00:33.043000Z Successfully installed build done
+2026-12-20T09:00:33.265000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:33.382000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:33.519000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:33.542000Z > webpack --mode production
+2026-12-20T09:00:33.683000Z Compiling src/lib.rs
+2026-12-20T09:00:33.722000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:33.917000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:34.026000Z Compiling src/lib.rs
+2026-12-20T09:00:34.386000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:34.468000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:34.631000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:34.775000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:35.093000Z > webpack --mode production
+2026-12-20T09:00:35.250000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:35.507000Z Compiling src/lib.rs
+2026-12-20T09:00:35.679000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:35.757000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:35.923000Z Compiling src/lib.rs
+2026-12-20T09:00:36.004000Z > webpack --mode production
+2026-12-20T09:00:36.325000Z Collecting pytest>=8.0
+2026-12-20T09:00:36.685000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:36.868000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:36.895000Z tests/test_app.py::test_case_190 PASSED
+2026-12-20T09:00:36.976000Z Compiling src/lib.rs
+2026-12-20T09:00:37.171000Z > webpack --mode production
+2026-12-20T09:00:37.310000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:37.645000Z Compiling src/lib.rs
+2026-12-20T09:00:37.852000Z > webpack --mode production
+2026-12-20T09:00:37.882000Z tests/test_app.py::test_case_196 PASSED
+2026-12-20T09:00:38.238000Z Successfully installed build done
+2026-12-20T09:00:38.628000Z Collecting pytest>=8.0
+2026-12-20T09:00:38.933000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:39.280000Z > webpack --mode production
+2026-12-20T09:00:39.326000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:39.351000Z Collecting pytest>=8.0
+2026-12-20T09:00:39.541000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:39.915000Z Successfully installed build done
+2026-12-20T09:00:40.265000Z > webpack --mode production
+2026-12-20T09:00:40.399000Z Successfully installed build done
+2026-12-20T09:00:40.742000Z Collecting pytest>=8.0
+2026-12-20T09:00:40.864000Z Successfully installed build done
+2026-12-20T09:00:41.142000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:41.228000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:41.299000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:41.698000Z Successfully installed build done
+2026-12-20T09:00:41.997000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:42.115000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:42.348000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:42.705000Z Collecting pytest>=8.0
+2026-12-20T09:00:43.054000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:43.439000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:43.644000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:43.802000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:44.002000Z Collecting pytest>=8.0
+2026-12-20T09:00:44.217000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:44.239000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:44.424000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:44.498000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:44.827000Z Compiling src/lib.rs
+2026-12-20T09:00:44.891000Z Compiling src/lib.rs
+2026-12-20T09:00:45.284000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:45.677000Z Successfully installed build done
+2026-12-20T09:00:45.848000Z > webpack --mode production
+2026-12-20T09:00:46.023000Z Successfully installed build done
+2026-12-20T09:00:46.142000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:46.320000Z Successfully installed build done
+2026-12-20T09:00:46.406000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:46.513000Z Compiling src/lib.rs
+2026-12-20T09:00:46.778000Z Compiling src/lib.rs
+2026-12-20T09:00:47.084000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:47.395000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:47.621000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:47.703000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:47.934000Z tests/test_app.py::test_case_241 PASSED
+2026-12-20T09:00:48.088000Z Successfully installed build done
+2026-12-20T09:00:48.330000Z > webpack --mode production
+2026-12-20T09:00:48.621000Z > webpack --mode production
+2026-12-20T09:00:48.708000Z Collecting pytest>=8.0
+2026-12-20T09:00:49.018000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:49.100000Z > webpack --mode production
+2026-12-20T09:00:49.331000Z tests/test_app.py::test_case_248 PASSED
+2026-12-20T09:00:49.705000Z tests/test_app.py::test_case_249 PASSED
+2026-12-20T09:00:49.937000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:50.032000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:50.230000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:50.270000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:50.586000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:50.846000Z Collecting pytest>=8.0
+2026-12-20T09:00:51.242000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:51.390000Z tests/test_app.py::test_case_257 PASSED
+2026-12-20T09:00:51.696000Z Compiling src/lib.rs
+2026-12-20T09:00:51.882000Z Compiling src/lib.rs
+2026-12-20T09:00:52.146000Z tests/test_app.py::test_case_260 PASSED
+2026-12-20T09:00:52.459000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:00:52.674000Z Collecting pytest>=8.0
+2026-12-20T09:00:52.868000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:53.064000Z tests/test_app.py::test_case_264 PASSED
+2026-12-20T09:00:53.186000Z tests/test_app.py::test_case_265 PASSED
+2026-12-20T09:00:53.582000Z Compiling src/lib.rs
+2026-12-20T09:00:53.929000Z > webpack --mode production
+2026-12-20T09:00:54.168000Z > webpack --mode production
+2026-12-20T09:00:54.222000Z > webpack --mode production
+2026-12-20T09:00:54.484000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:54.809000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:55.026000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:55.306000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:55.624000Z Successfully installed build done
+2026-12-20T09:00:55.812000Z Compiling src/lib.rs
+2026-12-20T09:00:56.034000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:56.070000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:56.310000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:56.704000Z Successfully installed build done
+2026-12-20T09:00:56.931000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:00:57.117000Z tests/test_app.py::test_case_281 PASSED
+2026-12-20T09:00:57.431000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:57.662000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:57.904000Z tests/test_app.py::test_case_284 PASSED
+2026-12-20T09:00:58.195000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:00:58.410000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:58.437000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:58.829000Z Collecting pytest>=8.0
+2026-12-20T09:00:59.026000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:59.193000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:59.360000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:00:59.581000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:00:59.942000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:00.237000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:00.429000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:00.510000Z Collecting pytest>=8.0
+2026-12-20T09:01:00.600000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:00.875000Z tests/test_app.py::test_case_298 PASSED
+2026-12-20T09:01:00.907000Z Compiling src/lib.rs
+2026-12-20T09:01:01.164000Z Collecting pytest>=8.0
+2026-12-20T09:01:01.330000Z tests/test_app.py::test_case_301 PASSED
+2026-12-20T09:01:01.475000Z Successfully installed build done
+2026-12-20T09:01:01.563000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:01.938000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:02.262000Z Successfully installed build done
+2026-12-20T09:01:02.539000Z Collecting pytest>=8.0
+2026-12-20T09:01:02.810000Z > webpack --mode production
+2026-12-20T09:01:02.985000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:03.146000Z tests/test_app.py::test_case_309 PASSED
+2026-12-20T09:01:03.299000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:03.364000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:03.414000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:03.533000Z Compiling src/lib.rs
+2026-12-20T09:01:03.638000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:03.815000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:04.025000Z > webpack --mode production
+2026-12-20T09:01:04.316000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:04.498000Z > webpack --mode production
+2026-12-20T09:01:04.724000Z tests/test_app.py::test_case_319 PASSED
+2026-12-20T09:01:05.082000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:05.479000Z Collecting pytest>=8.0
+2026-12-20T09:01:05.839000Z > webpack --mode production
+2026-12-20T09:01:05.983000Z tests/test_app.py::test_case_323 PASSED
+2026-12-20T09:01:06.231000Z > webpack --mode production
+2026-12-20T09:01:06.268000Z > webpack --mode production
+2026-12-20T09:01:06.654000Z Successfully installed build done
+2026-12-20T09:01:06.713000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:06.964000Z tests/test_app.py::test_case_328 PASSED
+2026-12-20T09:01:07.060000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:07.297000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:07.362000Z Compiling src/lib.rs
+2026-12-20T09:01:07.437000Z Compiling src/lib.rs
+2026-12-20T09:01:07.731000Z Compiling src/lib.rs
+2026-12-20T09:01:08.027000Z tests/test_app.py::test_case_334 PASSED
+2026-12-20T09:01:08.083000Z Successfully installed build done
+2026-12-20T09:01:08.425000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:08.560000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:08.593000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:08.919000Z tests/test_app.py::test_case_339 PASSED
+2026-12-20T09:01:09.220000Z Compiling src/lib.rs
+2026-12-20T09:01:09.415000Z > webpack --mode production
+2026-12-20T09:01:09.715000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:09.914000Z Collecting pytest>=8.0
+2026-12-20T09:01:10.094000Z tests/test_app.py::test_case_344 PASSED
+2026-12-20T09:01:10.464000Z Successfully installed build done
+2026-12-20T09:01:10.653000Z Collecting pytest>=8.0
+2026-12-20T09:01:10.842000Z tests/test_app.py::test_case_347 PASSED
+2026-12-20T09:01:10.993000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:11.142000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:11.512000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:11.728000Z tests/test_app.py::test_case_351 PASSED
+2026-12-20T09:01:11.993000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:12.271000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:12.621000Z Successfully installed build done
+2026-12-20T09:01:12.757000Z Compiling src/lib.rs
+2026-12-20T09:01:13.157000Z tests/test_app.py::test_case_356 PASSED
+2026-12-20T09:01:13.490000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:13.616000Z Compiling src/lib.rs
+2026-12-20T09:01:13.818000Z Compiling src/lib.rs
+2026-12-20T09:01:14.038000Z Compiling src/lib.rs
+2026-12-20T09:01:14.243000Z Successfully installed build done
+2026-12-20T09:01:14.328000Z Compiling src/lib.rs
+2026-12-20T09:01:14.371000Z Successfully installed build done
+2026-12-20T09:01:14.485000Z Compiling src/lib.rs
+2026-12-20T09:01:14.873000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:15.056000Z Compiling src/lib.rs
+2026-12-20T09:01:15.350000Z Successfully installed build done
+2026-12-20T09:01:15.474000Z > webpack --mode production
+2026-12-20T09:01:15.786000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:15.898000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:15.943000Z tests/test_app.py::test_case_371 PASSED
+2026-12-20T09:01:16.069000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:16.399000Z Collecting pytest>=8.0
+2026-12-20T09:01:16.579000Z Compiling src/lib.rs
+2026-12-20T09:01:16.879000Z Compiling src/lib.rs
+2026-12-20T09:01:17.028000Z Successfully installed build done
+2026-12-20T09:01:17.377000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:17.766000Z Compiling src/lib.rs
+2026-12-20T09:01:17.975000Z Compiling src/lib.rs
+2026-12-20T09:01:18.227000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:18.404000Z tests/test_app.py::test_case_381 PASSED
+2026-12-20T09:01:18.592000Z Collecting pytest>=8.0
+2026-12-20T09:01:18.826000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:18.982000Z Collecting pytest>=8.0
+2026-12-20T09:01:19.196000Z Collecting pytest>=8.0
+2026-12-20T09:01:19.342000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:19.380000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:19.452000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:19.731000Z Successfully installed build done
+2026-12-20T09:01:20.123000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:20.230000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:20.394000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:20.714000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:20.813000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:21.209000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:21.329000Z Successfully installed build done
+2026-12-20T09:01:21.619000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:22.017000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:22.054000Z Collecting pytest>=8.0
+2026-12-20T09:01:22.334000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:22.619000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:22.648000Z Collecting pytest>=8.0
+2026-12-20T09:01:22.867000Z > webpack --mode production
+2026-12-20T09:01:23.057000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:23.091000Z > webpack --mode production
+2026-12-20T09:01:23.174000Z > webpack --mode production
+2026-12-20T09:01:23.445000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:23.675000Z Compiling src/lib.rs
+2026-12-20T09:01:23.949000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:24.111000Z tests/test_app.py::test_case_410 PASSED
+2026-12-20T09:01:24.408000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:24.766000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:25.050000Z > webpack --mode production
+2026-12-20T09:01:25.106000Z tests/test_app.py::test_case_414 PASSED
+2026-12-20T09:01:25.246000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:25.334000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:25.385000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:25.464000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:25.861000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:26.073000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:26.465000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:26.515000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:26.552000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:26.753000Z Collecting pytest>=8.0
+2026-12-20T09:01:27.032000Z tests/test_app.py::test_case_425 PASSED
+2026-12-20T09:01:27.068000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:27.378000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:27.699000Z Successfully installed build done
+2026-12-20T09:01:28.025000Z Compiling src/lib.rs
+2026-12-20T09:01:28.170000Z Collecting pytest>=8.0
+2026-12-20T09:01:28.460000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:28.854000Z tests/test_app.py::test_case_432 PASSED
+2026-12-20T09:01:29.056000Z Successfully installed build done
+2026-12-20T09:01:29.146000Z > webpack --mode production
+2026-12-20T09:01:29.290000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:29.340000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:29.530000Z Successfully installed build done
+2026-12-20T09:01:29.751000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:29.999000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:30.031000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:30.117000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:30.154000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:30.410000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:30.567000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:30.636000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:30.790000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:31.189000Z tests/test_app.py::test_case_447 PASSED
+2026-12-20T09:01:31.377000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:31.411000Z Compiling src/lib.rs
+2026-12-20T09:01:31.613000Z Collecting pytest>=8.0
+2026-12-20T09:01:31.811000Z Compiling src/lib.rs
+2026-12-20T09:01:31.983000Z Collecting pytest>=8.0
+2026-12-20T09:01:32.219000Z tests/test_app.py::test_case_453 PASSED
+2026-12-20T09:01:32.350000Z Compiling src/lib.rs
+2026-12-20T09:01:32.682000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:32.802000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:33.077000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:33.276000Z Collecting pytest>=8.0
+2026-12-20T09:01:33.317000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:33.646000Z Compiling src/lib.rs
+2026-12-20T09:01:33.861000Z Collecting pytest>=8.0
+2026-12-20T09:01:34.078000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:34.473000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:34.514000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:34.535000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:34.655000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:34.705000Z > webpack --mode production
+2026-12-20T09:01:34.911000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:34.935000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:35.295000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:35.441000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:35.563000Z > webpack --mode production
+2026-12-20T09:01:35.621000Z tests/test_app.py::test_case_473 PASSED
+2026-12-20T09:01:36.019000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:36.239000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:36.269000Z Successfully installed build done
+2026-12-20T09:01:36.525000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:36.725000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:36.827000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:37.006000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:37.341000Z Successfully installed build done
+2026-12-20T09:01:37.526000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:37.618000Z > webpack --mode production
+2026-12-20T09:01:38.006000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:38.136000Z Collecting pytest>=8.0
+2026-12-20T09:01:38.302000Z tests/test_app.py::test_case_486 PASSED
+2026-12-20T09:01:38.471000Z tests/test_app.py::test_case_487 PASSED
+2026-12-20T09:01:38.603000Z Collecting pytest>=8.0
+2026-12-20T09:01:38.997000Z Compiling src/lib.rs
+2026-12-20T09:01:39.384000Z Compiling src/lib.rs
+2026-12-20T09:01:39.537000Z Compiling src/lib.rs
+2026-12-20T09:01:39.832000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:39.873000Z > webpack --mode production
+2026-12-20T09:01:40.023000Z Collecting pytest>=8.0
+2026-12-20T09:01:40.320000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:40.565000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:40.827000Z > webpack --mode production
+2026-12-20T09:01:40.899000Z Collecting pytest>=8.0
+2026-12-20T09:01:40.925000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:41.287000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:41.311000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:41.505000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:41.567000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:41.653000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:41.992000Z tests/test_app.py::test_case_505 PASSED
+2026-12-20T09:01:42.077000Z tests/test_app.py::test_case_506 PASSED
+2026-12-20T09:01:42.473000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:42.672000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:43Z tests/test_app.py::test_case_509 PASSED
+2026-12-20T09:01:43.033000Z Compiling src/lib.rs
+2026-12-20T09:01:43.064000Z Compiling src/lib.rs
+2026-12-20T09:01:43.368000Z > webpack --mode production
+2026-12-20T09:01:43.755000Z Collecting pytest>=8.0
+2026-12-20T09:01:43.854000Z Collecting pytest>=8.0
+2026-12-20T09:01:44.050000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:44.119000Z tests/test_app.py::test_case_516 PASSED
+2026-12-20T09:01:44.143000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:44.189000Z > webpack --mode production
+2026-12-20T09:01:44.324000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:44.598000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:44.625000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:44.650000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:44.875000Z > webpack --mode production
+2026-12-20T09:01:45.074000Z > webpack --mode production
+2026-12-20T09:01:45.434000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:45.614000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:45.922000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:46.139000Z Successfully installed build done
+2026-12-20T09:01:46.413000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:46.616000Z tests/test_app.py::test_case_530 PASSED
+2026-12-20T09:01:46.790000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:47.171000Z Collecting pytest>=8.0
+2026-12-20T09:01:47.247000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:47.368000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:47.430000Z Collecting pytest>=8.0
+2026-12-20T09:01:47.682000Z Collecting pytest>=8.0
+2026-12-20T09:01:47.828000Z Compiling src/lib.rs
+2026-12-20T09:01:47.877000Z > webpack --mode production
+2026-12-20T09:01:48.237000Z tests/test_app.py::test_case_539 PASSED
+2026-12-20T09:01:48.400000Z Successfully installed build done
+2026-12-20T09:01:48.683000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:48.785000Z Successfully installed build done
+2026-12-20T09:01:49.141000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:49.340000Z Compiling src/lib.rs
+2026-12-20T09:01:49.616000Z > webpack --mode production
+2026-12-20T09:01:49.953000Z > webpack --mode production
+2026-12-20T09:01:50.195000Z > webpack --mode production
+2026-12-20T09:01:50.551000Z > webpack --mode production
+2026-12-20T09:01:50.733000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:51.029000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:51.067000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:51.261000Z Collecting pytest>=8.0
+2026-12-20T09:01:51.398000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:51.504000Z Successfully installed build done
+2026-12-20T09:01:51.805000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:51.990000Z Successfully installed build done
+2026-12-20T09:01:52.222000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:52.414000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:52.638000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:52.973000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:53.071000Z tests/test_app.py::test_case_561 PASSED
+2026-12-20T09:01:53.404000Z Compiling src/lib.rs
+2026-12-20T09:01:53.671000Z Collecting pytest>=8.0
+2026-12-20T09:01:53.824000Z Successfully installed build done
+2026-12-20T09:01:53.918000Z tests/test_app.py::test_case_565 PASSED
+2026-12-20T09:01:54.113000Z tests/test_app.py::test_case_566 PASSED
+2026-12-20T09:01:54.450000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:54.542000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:54.830000Z tests/test_app.py::test_case_569 PASSED
+2026-12-20T09:01:54.915000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:55.077000Z tests/test_app.py::test_case_571 PASSED
+2026-12-20T09:01:55.467000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:55.654000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:55.956000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:56.061000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:56.184000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:56.339000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:56.662000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:56.780000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:57.086000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:57.303000Z Collecting pytest>=8.0
+2026-12-20T09:01:57.603000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:57.894000Z > webpack --mode production
+2026-12-20T09:01:58.026000Z Collecting pytest>=8.0
+2026-12-20T09:01:58.180000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:58.418000Z Compiling src/lib.rs
+2026-12-20T09:01:58.741000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:01:59.054000Z Compiling src/lib.rs
+2026-12-20T09:01:59.102000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:01:59.420000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:01:59.468000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:01:59.746000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:01:59.874000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:00.088000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:00.200000Z Collecting pytest>=8.0
+2026-12-20T09:02:00.468000Z tests/test_app.py::test_case_596 PASSED
+2026-12-20T09:02:00.763000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:01.046000Z Collecting pytest>=8.0
+2026-12-20T09:02:01.115000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:01.232000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:01.405000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:01.439000Z Compiling src/lib.rs
+2026-12-20T09:02:01.780000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:02.095000Z > webpack --mode production
+2026-12-20T09:02:02.489000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:02.573000Z > webpack --mode production
+2026-12-20T09:02:02.628000Z Successfully installed build done
+2026-12-20T09:02:02.940000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:03.266000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:03.448000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:03.559000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:03.601000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:03.994000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:04.091000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:04.249000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:04.607000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:04.890000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:05.128000Z Compiling src/lib.rs
+2026-12-20T09:02:05.160000Z tests/test_app.py::test_case_619 PASSED
+2026-12-20T09:02:05.221000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:05.618000Z tests/test_app.py::test_case_621 PASSED
+2026-12-20T09:02:05.667000Z Compiling src/lib.rs
+2026-12-20T09:02:05.877000Z > webpack --mode production
+2026-12-20T09:02:05.997000Z Compiling src/lib.rs
+2026-12-20T09:02:06.393000Z Compiling src/lib.rs
+2026-12-20T09:02:06.727000Z tests/test_app.py::test_case_626 PASSED
+2026-12-20T09:02:07.030000Z Collecting pytest>=8.0
+2026-12-20T09:02:07.350000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:07.660000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:07.920000Z Compiling src/lib.rs
+2026-12-20T09:02:08.275000Z Collecting pytest>=8.0
+2026-12-20T09:02:08.382000Z tests/test_app.py::test_case_632 PASSED
+2026-12-20T09:02:08.596000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:08.675000Z Successfully installed build done
+2026-12-20T09:02:08.709000Z tests/test_app.py::test_case_635 PASSED
+2026-12-20T09:02:09.035000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:09.376000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:09.420000Z tests/test_app.py::test_case_638 PASSED
+2026-12-20T09:02:09.572000Z > webpack --mode production
+2026-12-20T09:02:09.795000Z Collecting pytest>=8.0
+2026-12-20T09:02:09.938000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:09.967000Z Successfully installed build done
+2026-12-20T09:02:09.991000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:10.023000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:10.331000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:10.722000Z Compiling src/lib.rs
+2026-12-20T09:02:10.839000Z Collecting pytest>=8.0
+2026-12-20T09:02:11.140000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:11.495000Z tests/test_app.py::test_case_649 PASSED
+2026-12-20T09:02:11.844000Z Collecting pytest>=8.0
+2026-12-20T09:02:12.086000Z > webpack --mode production
+2026-12-20T09:02:12.173000Z Collecting pytest>=8.0
+2026-12-20T09:02:12.494000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:12.782000Z > webpack --mode production
+2026-12-20T09:02:13.071000Z Collecting pytest>=8.0
+2026-12-20T09:02:13.402000Z > webpack --mode production
+2026-12-20T09:02:13.517000Z Collecting pytest>=8.0
+2026-12-20T09:02:13.592000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:13.970000Z Collecting pytest>=8.0
+2026-12-20T09:02:14.334000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:14.444000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:14.789000Z Collecting pytest>=8.0
+2026-12-20T09:02:15.112000Z > webpack --mode production
+2026-12-20T09:02:15.167000Z tests/test_app.py::test_case_664 PASSED
+2026-12-20T09:02:15.200000Z > webpack --mode production
+2026-12-20T09:02:15.364000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:15.508000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:15.814000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:16.093000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:16.242000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:16.608000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:16.823000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:16.895000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:17.013000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:17.357000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:17.486000Z Compiling src/lib.rs
+2026-12-20T09:02:17.515000Z Compiling src/lib.rs
+2026-12-20T09:02:17.635000Z Collecting pytest>=8.0
+2026-12-20T09:02:17.762000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:18.062000Z Successfully installed build done
+2026-12-20T09:02:18.453000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:18.673000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:18.694000Z Collecting pytest>=8.0
+2026-12-20T09:02:18.788000Z Collecting pytest>=8.0
+2026-12-20T09:02:19.011000Z Compiling src/lib.rs
+2026-12-20T09:02:19.212000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:19.427000Z Successfully installed build done
+2026-12-20T09:02:19.668000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:19.839000Z tests/test_app.py::test_case_689 PASSED
+2026-12-20T09:02:20.034000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:20.209000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:20.319000Z tests/test_app.py::test_case_692 PASSED
+2026-12-20T09:02:20.710000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:20.795000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:20.966000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:21.149000Z Collecting pytest>=8.0
+2026-12-20T09:02:21.408000Z Collecting pytest>=8.0
+2026-12-20T09:02:21.525000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:21.921000Z > webpack --mode production
+2026-12-20T09:02:21.993000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:22.187000Z Collecting pytest>=8.0
+2026-12-20T09:02:22.463000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:22.769000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:22.868000Z Collecting pytest>=8.0
+2026-12-20T09:02:23.184000Z Compiling src/lib.rs
+2026-12-20T09:02:23.379000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:23.656000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:24.056000Z Collecting pytest>=8.0
+2026-12-20T09:02:24.361000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:24.562000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:24.669000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:24.824000Z tests/test_app.py::test_case_712 PASSED
+2026-12-20T09:02:24.871000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:24.984000Z Collecting pytest>=8.0
+2026-12-20T09:02:25.284000Z Compiling src/lib.rs
+2026-12-20T09:02:25.310000Z Collecting pytest>=8.0
+2026-12-20T09:02:25.617000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:25.645000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:25.777000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:25.834000Z > webpack --mode production
+2026-12-20T09:02:26.058000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:26.153000Z tests/test_app.py::test_case_722 PASSED
+2026-12-20T09:02:26.453000Z tests/test_app.py::test_case_723 PASSED
+2026-12-20T09:02:26.778000Z > webpack --mode production
+2026-12-20T09:02:26.963000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:27.043000Z tests/test_app.py::test_case_726 PASSED
+2026-12-20T09:02:27.289000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:27.409000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:27.575000Z tests/test_app.py::test_case_729 PASSED
+2026-12-20T09:02:27.714000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:27.897000Z > webpack --mode production
+2026-12-20T09:02:28.063000Z > webpack --mode production
+2026-12-20T09:02:28.303000Z > webpack --mode production
+2026-12-20T09:02:28.508000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:28.804000Z tests/test_app.py::test_case_735 PASSED
+2026-12-20T09:02:29.196000Z Compiling src/lib.rs
+2026-12-20T09:02:29.305000Z tests/test_app.py::test_case_737 PASSED
+2026-12-20T09:02:29.688000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:29.965000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:30.022000Z tests/test_app.py::test_case_740 PASSED
+2026-12-20T09:02:30.104000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:30.463000Z Successfully installed build done
+2026-12-20T09:02:30.503000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:30.658000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:30.963000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:31.199000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:31.565000Z Successfully installed build done
+2026-12-20T09:02:31.691000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:31.784000Z Successfully installed build done
+2026-12-20T09:02:31.820000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:32.130000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:32.526000Z > webpack --mode production
+2026-12-20T09:02:32.653000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:32.935000Z Successfully installed build done
+2026-12-20T09:02:32.998000Z Collecting pytest>=8.0
+2026-12-20T09:02:33.209000Z > webpack --mode production
+2026-12-20T09:02:33.285000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:33.488000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:33.783000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:33.939000Z Collecting pytest>=8.0
+2026-12-20T09:02:34.138000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:34.341000Z > webpack --mode production
+2026-12-20T09:02:34.663000Z Successfully installed build done
+2026-12-20T09:02:34.750000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:35.030000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:35.186000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:35.372000Z Compiling src/lib.rs
+2026-12-20T09:02:35.481000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:35.641000Z Collecting pytest>=8.0
+2026-12-20T09:02:35.811000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:35.845000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:36.170000Z > webpack --mode production
+2026-12-20T09:02:36.309000Z Collecting pytest>=8.0
+2026-12-20T09:02:36.468000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:36.667000Z Collecting pytest>=8.0
+2026-12-20T09:02:36.973000Z tests/test_app.py::test_case_776 PASSED
+2026-12-20T09:02:37.348000Z Compiling src/lib.rs
+2026-12-20T09:02:37.545000Z tests/test_app.py::test_case_778 PASSED
+2026-12-20T09:02:37.935000Z Compiling src/lib.rs
+2026-12-20T09:02:38.274000Z Compiling src/lib.rs
+2026-12-20T09:02:38.606000Z Successfully installed build done
+2026-12-20T09:02:38.792000Z tests/test_app.py::test_case_782 PASSED
+2026-12-20T09:02:38.992000Z tests/test_app.py::test_case_783 PASSED
+2026-12-20T09:02:39.307000Z > webpack --mode production
+2026-12-20T09:02:39.593000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:39.617000Z Successfully installed build done
+2026-12-20T09:02:39.650000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:39.935000Z Cache restored from key linux-npm-abc123
+2026-12-20T09:02:40.176000Z Requirement already satisfied: pip in /opt/venv/lib/python3.13/site-packages
+2026-12-20T09:02:40.435000Z Collecting pytest>=8.0
+2026-12-20T09:02:40.587000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:40.692000Z tests/test_app.py::test_case_792 PASSED
+2026-12-20T09:02:41.008000Z Collecting pytest>=8.0
+2026-12-20T09:02:41.359000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:41.563000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:41.673000Z asset main.js 245 KiB [emitted]
+2026-12-20T09:02:41.850000Z npm warn deprecated inflight@1.0.6
+2026-12-20T09:02:42.138000Z Downloading numpy-2.1.0-cp313-manylinux_x86_64.whl (18.0 MB)
+2026-12-20T09:02:42.288000Z Successfully installed build done
+Build succeeded. Uploading artifacts.

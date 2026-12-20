@@ -1,0 +1,711 @@
+{
+  "schema": "artex-guard-rules/1",
+  "version": "0.1.0",
+  "about": "Indicators and heuristics for ARTEX Guard. kind is verified_public_ioc (copied from the named public source) or behavioural_heuristic (pattern based on described behaviour, not a fixed IOC).",
+  "indicators": [
+    {
+      "id": "IOC-NAME-001",
+      "kind": "verified_public_ioc",
+      "match": "filename_regex",
+      "applies_to": "name",
+      "pattern": "^artex-probe-",
+      "flags": "i",
+      "severity": "high",
+      "title": "File named artex-probe-<digits>",
+      "source": "Google Threat Intelligence Group (via ThreatDefence indicator list)",
+      "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+      "note": "GTIG: files named artex-probe-<five digits> created by the agents."
+    },
+    {
+      "id": "IOC-NAME-002",
+      "kind": "verified_public_ioc",
+      "match": "filename_regex",
+      "applies_to": "name",
+      "pattern": "^artx_",
+      "flags": "i",
+      "severity": "high",
+      "title": "File with artx_ prefix",
+      "source": "Huntress",
+      "source_url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+      "note": "Huntress IOC list: C:\\Windows\\Temp\\artx_* (15 Nov 2026 incident)."
+    },
+    {
+      "id": "IOC-NAME-003",
+      "kind": "verified_public_ioc",
+      "match": "filename_regex",
+      "applies_to": "name",
+      "pattern": "^artx.*\\.ps1$",
+      "flags": "i",
+      "severity": "high",
+      "title": "PowerShell script with artx prefix",
+      "source": "Huntress",
+      "source_url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+      "note": "Huntress IOC list: C:\\Users\\Public\\artx*.ps1."
+    },
+    {
+      "id": "IOC-NAME-004",
+      "kind": "verified_public_ioc",
+      "match": "filename_regex",
+      "applies_to": "name",
+      "pattern": "^zz.*\\.jsp$",
+      "flags": "i",
+      "severity": "medium",
+      "title": "JSP file with zz prefix",
+      "source": "Huntress",
+      "source_url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+      "note": "Huntress IOC list: /tmp/zz*.jsp dropped in a 26 Nov 2026 Tomcat intrusion."
+    },
+    {
+      "id": "IOC-NAME-005",
+      "kind": "verified_public_ioc",
+      "match": "filename_regex",
+      "applies_to": "name",
+      "pattern": "^zz\\d{3,}(probe|beacon|cfg|perm|_beacon|v\\d+|gpo)?([._].*)?$",
+      "flags": "i",
+      "severity": "high",
+      "title": "File with zz<intent number> naming",
+      "source": "Microsoft Threat Intelligence (via ThreatDefence indicator list and README)",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "note": "Microsoft lists zz9911_beacon.vbs, zz11965_cfg, zz11965_perm, zz11965_probe and zz11694probe."
+    },
+    {
+      "id": "IOC-NAME-006",
+      "kind": "verified_public_ioc",
+      "match": "filename_regex",
+      "applies_to": "any",
+      "pattern": "^zz\\d{3,}probe$",
+      "flags": "i",
+      "severity": "high",
+      "title": "Staging folder zz<intent number>probe",
+      "source": "Microsoft Threat Intelligence (via ThreatDefence indicator list)",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "note": "C:\\ProgramData\\zz9911probe\\ staging folder."
+    },
+    {
+      "id": "IOC-NAME-007",
+      "kind": "verified_public_ioc",
+      "match": "filename_regex",
+      "applies_to": "any",
+      "pattern": "^zz\\d+_\\d+$",
+      "flags": "i",
+      "severity": "medium",
+      "title": "Name shaped like zz<intent>_<number>",
+      "source": "Huntress",
+      "source_url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+      "note": "Failed SQL Server Agent job names \"similar to zz201_136494\"."
+    },
+    {
+      "id": "IOC-NAME-008",
+      "kind": "verified_public_ioc",
+      "match": "filename_regex",
+      "applies_to": "any",
+      "pattern": "^artx5v$",
+      "flags": "i",
+      "severity": "high",
+      "title": "Working folder artx5v",
+      "source": "CrowdStrike (via ThreatDefence indicator list)",
+      "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+      "note": "C:\\ProgramData\\artx5v\\ working folder in VAPOR PANDA intrusions."
+    },
+    {
+      "id": "IOC-NAME-009",
+      "kind": "verified_public_ioc",
+      "match": "filename_regex",
+      "applies_to": "name",
+      "pattern": "^(cl1217|f1219a|z1219)\\.jsp$",
+      "flags": "i",
+      "severity": "high",
+      "title": "Reported JSP web shell file name",
+      "source": "Google Threat Intelligence Group (via ThreatDefence indicator list)",
+      "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+      "note": "JSP web shells written through MySQL log redirection."
+    },
+    {
+      "id": "IOC-NAME-010",
+      "kind": "verified_public_ioc",
+      "match": "filename_regex",
+      "applies_to": "name",
+      "pattern": "^zzd(32|64)\\.dll$",
+      "flags": "i",
+      "severity": "high",
+      "title": "Browser-key recovery DLL zzd32/zzd64",
+      "source": "Microsoft Threat Intelligence (via ThreatDefence README)",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "note": ""
+    },
+    {
+      "id": "IOC-NAME-011",
+      "kind": "verified_public_ioc",
+      "match": "filename_regex",
+      "applies_to": "any",
+      "pattern": "^ArtexProbe$",
+      "flags": "i",
+      "severity": "high",
+      "title": "Account or name ArtexProbe",
+      "source": "Google Threat Intelligence Group (via ThreatDefence indicator list)",
+      "source_url": "https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks",
+      "note": "Accounts created by the agents during testing."
+    },
+    {
+      "id": "IOC-NAME-012",
+      "kind": "verified_public_ioc",
+      "match": "filename_regex",
+      "applies_to": "name",
+      "pattern": "^(harvest_static\\.py|spider_mpa\\.py|runtime_harvest\\.js)$",
+      "flags": "i",
+      "severity": "low",
+      "title": "ARTEX api-recon skill script name",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "source_url": "https://github.com/BaaRai/ARTEX",
+      "note": "Generic script names, so low severity."
+    },
+    {
+      "id": "IOC-NAME-013",
+      "kind": "behavioural_heuristic",
+      "match": "filename_regex",
+      "applies_to": "name",
+      "pattern": "^i\\d{3,}.*\\.sh$",
+      "flags": "i",
+      "severity": "low",
+      "title": "Script named like an ARTEX intent ID (i<number>)",
+      "source": "Huntress (intent IDs), Wiz (intent IDs)",
+      "source_url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+      "note": "Huntress: an ARTEX intent ID typically looks like i followed by a number, and models reuse it in file names. See also https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn. Heuristic on file names, so low severity."
+    },
+    {
+      "id": "IOC-STR-001",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "X-ARTX-KEY",
+      "flags": "",
+      "severity": "high",
+      "title": "Web shell header X-ARTX-KEY",
+      "source": "Eye Security (via ThreatDefence indicator list)",
+      "source_url": "https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/",
+      "note": "Also accepted as ?k=."
+    },
+    {
+      "id": "IOC-STR-002",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "### ARTX-AGENT",
+      "flags": "",
+      "severity": "high",
+      "title": "Web shell response marker",
+      "source": "Eye Security (via ThreatDefence indicator list)",
+      "source_url": "https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/",
+      "note": ""
+    },
+    {
+      "id": "IOC-STR-003",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "ARTEX_WRITE_PROBE|ARTX_PERSIST_OK|artex_control_marker_zz9q|ARTEX-PROBE-0001",
+      "flags": "",
+      "severity": "high",
+      "title": "Agent data marker",
+      "source": "Eye Security (via ThreatDefence indicator list)",
+      "source_url": "https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/",
+      "note": "Markers the agents used to label their own work."
+    },
+    {
+      "id": "IOC-STR-004",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "%ARTEX_PROBE_UNSET%",
+      "flags": "",
+      "severity": "high",
+      "title": "Unset probe placeholder",
+      "source": "ReversingLabs (via ThreatDefence indicator list)",
+      "source_url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks",
+      "note": ""
+    },
+    {
+      "id": "IOC-STR-005",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "ARTEX_EXEC_(BASH|UID|GID|HOME)|__artex-exec-drop|artex-exec-wrap|/artex-exec-",
+      "flags": "",
+      "severity": "high",
+      "title": "ARTEX agent shell execution helper",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "source_url": "https://github.com/BaaRai/ARTEX",
+      "note": "Environment variables and wrapper used to run every agent command."
+    },
+    {
+      "id": "IOC-STR-006",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "artex-pace:artex-pace|YXJ0ZXgtcGFjZTphcnRleC1wYWNl",
+      "flags": "",
+      "severity": "high",
+      "title": "ARTEX recording proxy credential",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "source_url": "https://github.com/BaaRai/ARTEX",
+      "note": "Set in every agent shell's HTTP_PROXY (port 8788)."
+    },
+    {
+      "id": "IOC-STR-007",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "\\[\\[ARTEX_DATA nonce=|artex-data-marker-removed|Untrusted data rule \\(code-owned\\):",
+      "flags": "",
+      "severity": "high",
+      "title": "ARTEX model request envelope or prompt text",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "source_url": "https://github.com/BaaRai/ARTEX",
+      "note": "Seen in captured model traffic or ARTEX host files."
+    },
+    {
+      "id": "IOC-STR-008",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "\"name\"\\s*:\\s*\"artex\"\\s*,\\s*\"version\"\\s*:\\s*\"0\\.2\"",
+      "flags": "",
+      "severity": "medium",
+      "title": "ARTEX MCP clientInfo",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "source_url": "https://github.com/BaaRai/ARTEX",
+      "note": "MCP clientInfo ARTEX sends to remote MCP servers."
+    },
+    {
+      "id": "IOC-STR-009",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "ARTEX\\s*[\\u2014-]\\s*Autonomous Penetration Testing Console",
+      "flags": "",
+      "severity": "high",
+      "title": "ARTEX console page title",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "source_url": "https://github.com/BaaRai/ARTEX",
+      "note": "Exposed console marker. Huntress notes at least 1,600 publicly exposed ARTEX consoles as of November."
+    },
+    {
+      "id": "IOC-STR-010",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "ARTEX Traffic Capture|X-Keenable-Title:\\s*ARTEX|X-ARTEX-Replay-Nonce",
+      "flags": "",
+      "severity": "medium",
+      "title": "ARTEX host or traffic artefact",
+      "source": "ThreatDefence review of the ARTEX source code",
+      "source_url": "https://github.com/BaaRai/ARTEX",
+      "note": ""
+    },
+    {
+      "id": "IOC-STR-011",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "ghcr\\.io/antifox-ai/antifox|tomicdd/artex|congdonglinux/artex|/tmp/antifox-fs",
+      "flags": "",
+      "severity": "high",
+      "title": "ARTEX or AntiFox container image or path",
+      "source": "ThreatDefence review of the AntiFox source code; BadByte via e2e-assure",
+      "source_url": "https://github.com/AntiFox-AI/antifox",
+      "note": "tomicdd/artex and congdonglinux/artex are backdoored images (e2e-assure)."
+    },
+    {
+      "id": "IOC-STR-012",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "BaaRai/ARTEX|Autumn-27/ARTEX|AntiFox-AI/antifox",
+      "flags": "",
+      "severity": "medium",
+      "title": "ARTEX or fork repository reference",
+      "source": "ThreatDefence rule pack README",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "note": "Useful on an ARTEX operator host or in build files."
+    },
+    {
+      "id": "IOC-UA-001",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "\\b(artex-(readonly|pentest|audit|verify|spawn|enrich|agent|auth-pentest|update-check|recon|judge-r121|canary-[a-z0-9]{8}|i\\d+-canary)|ARTEX-worker/|ARTEX-Assessment/|ARTeX-authorized-pentest|ArtExVerify/|ArtEx/1\\.0|antifox-(enrich|selfupdate)|spa-api-recon)",
+      "flags": "",
+      "severity": "high",
+      "title": "ARTEX-branded user agent in a log",
+      "source": "Datadog, Dragos, ExtraHop, FBI PSA, Eye Security, Unit 42, ThreatDefence (via ThreatDefence indicator list)",
+      "source_url": "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/iocs/indicators.csv",
+      "note": "Several of these were chosen at run time by agents and can be changed by operators."
+    },
+    {
+      "id": "IOC-UA-002",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "\\bnorma/\\d",
+      "flags": "",
+      "severity": "low",
+      "title": "Norma agent library user agent",
+      "source": "Microsoft; Wiz Research (via ThreatDefence indicator list)",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+      "note": "Shared by any tool built on the Norma SDK, so low severity."
+    },
+    {
+      "id": "IOC-NET-001",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "/zz(9911|9977)b/[a-z]\\.(php|ps1)",
+      "flags": "",
+      "severity": "high",
+      "title": "SerDia collector or download path",
+      "source": "Microsoft Threat Intelligence (via ThreatDefence indicator list)",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+      "note": ""
+    },
+    {
+      "id": "IOC-NET-002",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "zzz-nonexistent|zzz_nonexistent|Notexist-xyz|callback\\?code=AAAA&state=notvalidb64",
+      "flags": "",
+      "severity": "medium",
+      "title": "ARTEX not-found baseline or OAuth probe string",
+      "source": "Wiz Research; Datadog (via ThreatDefence indicator list)",
+      "source_url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+      "note": ""
+    },
+    {
+      "id": "IOC-NET-003",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "nginxmysql\\.com|sqlserver-sqlite\\.com|www\\.ddduuuppp\\.com|(ftp|site|server)\\.vietnam852\\.com|(down|www|ftp)\\.zhzy999\\.net|site\\.jiancai008\\.com",
+      "flags": "",
+      "severity": "high",
+      "title": "Reported ARTEX toolkit or C2 domain",
+      "source": "CrowdStrike; Fortinet; ThreatDefence (via ThreatDefence indicator list)",
+      "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/",
+      "note": "Low confidence community domains (artex.lol and similar) are deliberately left out."
+    },
+    {
+      "id": "IOC-PORT-001",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "(?<![\\d.])(0\\.0\\.0\\.0|\\[::\\]|\\*):?(8787|8788|8790)\\b",
+      "flags": "",
+      "severity": "medium",
+      "title": "ARTEX console or proxy port bound on all interfaces",
+      "source": "Censys (8787); ThreatDefence source review (8788); Vectoral (8790)",
+      "source_url": "https://censys.com/blog/artex-agentic-asbestos/",
+      "note": "Console default 8787, also 8790, 443 and 80 (https://vectoral.com/blog/inside-artex). 8788 is the unauthenticated recording proxy. Ports can be shared by other software, so medium."
+    },
+    {
+      "id": "IOC-PORT-002",
+      "kind": "verified_public_ioc",
+      "match": "content_regex",
+      "pattern": "127\\.0\\.0\\.1:(8787|8788|8790)\\b",
+      "flags": "",
+      "severity": "low",
+      "title": "ARTEX default port on loopback",
+      "source": "Censys (8787); ThreatDefence source review (8788); Vectoral (8790)",
+      "source_url": "https://censys.com/blog/artex-agentic-asbestos/",
+      "note": "Loopback only, so low severity."
+    }
+  ],
+  "heuristics": [
+    {
+      "id": "HEU-CRED-001",
+      "kind": "behavioural_heuristic",
+      "check": "secret_file_reads",
+      "severity": "medium",
+      "min_kinds": 3,
+      "title": "Commands reading several kinds of credential or secret files",
+      "source": "Microsoft Threat Intelligence (hunt threshold via ThreatDefence README)",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+      "note": "Microsoft hunt: commands that read 3 kinds of credential and secret files in 10 minutes. Also Microsoft system activity: rapid reads of /etc/shadow, .env, private keys and cloud credential files."
+    },
+    {
+      "id": "HEU-GW-001",
+      "kind": "behavioural_heuristic",
+      "check": "llm_gateway_harvest",
+      "severity": "medium",
+      "title": "LLM gateway or AI app targeted alongside credential access",
+      "source": "Amazon Threat Intelligence",
+      "source_url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/",
+      "note": "AWS: agents find internet-exposed AI applications (One API, New API, Veloera, Sub2API, LiteLLM, Dify, FastGPT, Langflow, RAGFlow, Open WebUI, LobeChat, Ollama) and extract the upstream provider keys they hold."
+    },
+    {
+      "id": "HEU-CLOUD-001",
+      "kind": "behavioural_heuristic",
+      "check": "cloud_identity_sweep",
+      "severity": "medium",
+      "min_calls": 6,
+      "title": "Rapid cloud identity and permission enumeration",
+      "source": "Amazon Threat Intelligence; ThreatDefence AI agent hunts",
+      "source_url": "https://aws.amazon.com/blogs/security/amazon-threat-intelligence-observes-threat-actors-running-cybercrime-campaigns-with-artex-ai-agents/",
+      "note": "AWS: agents validated identities through each provider's token and identity services, enumerated storage and assessed permission scope. ThreatDefence AI agent hunts cover AWS permission testing sweeps."
+    },
+    {
+      "id": "HEU-BURST-001",
+      "kind": "behavioural_heuristic",
+      "check": "timestamp_burst",
+      "severity": "medium",
+      "window_seconds": 600,
+      "min_lines": 50,
+      "title": "Burst of timestamped activity in a short window",
+      "source": "Huntress",
+      "source_url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+      "note": "Huntress: 82 commands in a single 10-minute interval, more than 270 in under an hour, in one incident. Threshold of 50 lines per 10 minutes is our own conservative default, tunable with --burst-lines."
+    },
+    {
+      "id": "HEU-BURST-002",
+      "kind": "behavioural_heuristic",
+      "check": "shell_history_burst",
+      "severity": "low",
+      "min_commands": 150,
+      "title": "Large shell history with no timestamps (possible machine-speed burst)",
+      "source": "Huntress",
+      "source_url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+      "note": "Shell histories have no timestamps unless HISTTIMEFORMAT was on, so this only counts commands. Low severity."
+    },
+    {
+      "id": "HEU-ECHO-001",
+      "kind": "behavioural_heuristic",
+      "check": "marker_echo",
+      "severity": "low",
+      "min_hits": 3,
+      "title": "Repetitive test output commands or leaked LLM delimiters",
+      "source": "Huntress",
+      "source_url": "https://www.huntress.com/blog/detecting-artex-intrusions",
+      "note": "Huntress: repetitive loud test commands such as Write-Output OKQUOTED, and output wrapped in equals signs such as echo ==EC2==."
+    },
+    {
+      "id": "HEU-WEB-001",
+      "kind": "behavioural_heuristic",
+      "check": "numbered_web_scripts",
+      "severity": "medium",
+      "min_files": 3,
+      "title": "Several short-lived or numbered web scripts in one folder",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/",
+      "note": "Microsoft: several short-lived web shells with incrementing names, each running a different command."
+    },
+    {
+      "id": "HEU-MCP-001",
+      "kind": "behavioural_heuristic",
+      "check": "mcp_config_risk",
+      "severity": "low",
+      "title": "MCP or agent config launching a shell, remote code, or pointing at an ARTEX port",
+      "source": "ARTEX Guard heuristic (no public ARTEX MCP config IOC found)",
+      "source_url": "https://github.com/ThreatDefence/agentic-attack-detections",
+      "note": "Generic agent hardening check, not an ARTEX-specific IOC. Low severity."
+    }
+  ],
+  "sha256": [
+    {
+      "sha256": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "Legitimate GameHook binary renamed svchost.exe, loads BLOODALCHEMY",
+      "source": "CrowdStrike",
+      "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+    },
+    {
+      "sha256": "3fb5a9fb3e2cb1d6208966bd4e55d10282d19c7250d827efa560463d60a12ee4",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "graphics-hook-filter64.dll, BLOODALCHEMY loader",
+      "source": "CrowdStrike",
+      "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+    },
+    {
+      "sha256": "364251838edfcf5ef1107fa692da3c5bd9a540482449f645992830134bf807ab",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "graphics-hook_config.bin, encrypted BLOODALCHEMY payload",
+      "source": "CrowdStrike",
+      "source_url": "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
+    },
+    {
+      "sha256": "d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573",
+      "severity": "medium",
+      "kind": "verified_public_ioc",
+      "description": "/app/artex in a backdoored ARTEX container image",
+      "source": "BadByte, via e2e-assure",
+      "source_url": "https://e2e-assure.com/guide/artex-attacks"
+    },
+    {
+      "sha256": "8b567c0244f2dbee787165aea9c4ddabaaafb0fdb3b29899ac898c60a589856b",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "ARTEX console favicon file",
+      "source": "ReversingLabs",
+      "source_url": "https://www.reversinglabs.com/blog/threat-researchers-notebook-detection-strategies-for-artex-and-related-forks"
+    },
+    {
+      "sha256": "3f64b0146b323c5716043360e84384a5a197a897f46088df93a910470a29e1a0",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "winlogon.exe, Gh0st RAT served from ftp.vietnam852.com",
+      "source": "Fortinet",
+      "source_url": "https://www.fortinet.com/blog/threat-research/t-sql-being-abused-to-deliver-malware-on-compromised-ms-sql-servers"
+    },
+    {
+      "sha256": "2a23e10bfc097e98295cbff8124bd403c4cb677e709b48ccc53d6aca216c3061",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "MicrosoftEdgeUpdate.exe, XMRig miner served from ftp.vietnam852.com",
+      "source": "Fortinet",
+      "source_url": "https://www.fortinet.com/blog/threat-research/t-sql-being-abused-to-deliver-malware-on-compromised-ms-sql-servers"
+    },
+    {
+      "sha256": "da4128aa5d006e05c58f0d240c2d8e5fb02774b6acf314f1230059c7a3498724",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "MicrosoftEdgeUpdate.exe, XMRig miner served from ftp.vietnam852.com",
+      "source": "Fortinet",
+      "source_url": "https://www.fortinet.com/blog/threat-research/t-sql-being-abused-to-deliver-malware-on-compromised-ms-sql-servers"
+    },
+    {
+      "sha256": "b09ff6356f3c540ab735e25eeae925b02e5ca8acc0e63ac80ab709d6f886d3fb",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zzd32.dll: x86 browser-key recovery DLL. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "0e178997831f78d6765ca7b4605e5902e7ffd5a23acae315513f52595eaa1470",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zzd64.dll: x64 browser-key recovery DLL. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "07b5af87bb962b204ee92a750e8afce32b7763d22f9d69d2121130c5798c8505",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911_beacon.vbs: Local collector and existing-PS1 launcher. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "030e9c477dfd2f834e856023af6bd1d7f8485202d1d28fa17ca3ddc3151a9d51",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911v9.vbs: v9 reconnaissance and file uploader. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "b722a866140a2886bf7b4d6e4568d23d73c734146d2501fa38821b587bf5becd",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911v8.vbs: v8 text collector and uploader. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911v10.vbs: v10 credential-file collector and uploader. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "fe7ec093fbfe3d4e5524e90a65d5cb3fe1b0ea0b74a4b3366a116275ad33eedf",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911v11.vbs: v11 credential and diagnostic-config collector. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "7759df9d7d413610bbc214962fa700ebd6dc614b77920d5582da0890488de905",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911v13.vbs: v13 browser and DPAPI-file collector. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "9809cdc14163c2de4ed9135aa7846d4a8dcd163ffc8a7289c5e438176069722b",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911v12.vbs: v12 developer/cloud and remote-access collector. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "c0ce01e3a25603c92bfff3f4f55cd9900a44c8041e3e6679f90709624698d389",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911v14.vbs: v14 VPN and network-config collector. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "9585ccea8cdd4782e9a54e549a7b484f5cf9f4e87bf65f9a9e66bf9834481d38",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911.ps1: Local PowerShell DPAPI collector. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "65faa114fc52ef8ebd0c789f93747e867ec035355cadb6144bbe05c472876715",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911.exe: Startup launcher for sibling zz9911.ps1. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "228a45ba3d3deab12a808e55b7d2d0d09963e822c7ff8babcfc01c8b15dd9f47",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911.lnk: Startup shortcut targeting zz9911.exe. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "ada106ec13d0225673257fee6691bf2a0250c154453ea42a31d823bdde07b42b",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911v9.vbs: Earlier v9 VBScript variant. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "682fc7554ee24aa375bf3acf358f47dfb81149c291b6c10cdd328153297353ea",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911gpo.vbs: GPO-path hive and credential-store collector. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "32bc2918b72ffed2c0f9e21680fbeecac3e309185d0a3e7aeed8b0020e7483b3",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911.ps1: Earlier PowerShell payload variant. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "847945ee0357ba428a66f3f6d39caa42ae1d326a657998335fd4488de341febf",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911gpo.vbs: VBScript placed in the Group Policy Startup scripts directory. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "83523ecf05d88e5c61ddd9851e70a0a01c81dfd7f4094adc6dbfa53d7ccdb436",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911_beacon.vbs: Downloader requesting /zz9911b/g.php. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    },
+    {
+      "sha256": "1710288e724fb86719aad4cb9ff17c844151e20bc5acc3c73ad24aa42e530478",
+      "severity": "high",
+      "kind": "verified_public_ioc",
+      "description": "zz9911_beacon.vbs: Earlier zz9911_beacon.vbs variant. DEUTZ SerDia updater supply chain attack, December 2 and 3, 2026, by an agentic offensive framework Microsoft calls potentially ARTEX-derived",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/"
+    }
+  ]
+}

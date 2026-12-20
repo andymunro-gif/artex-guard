@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+artex_guard_live_run.png
+.pytest_cache/
+.DS_Store

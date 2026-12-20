@@ -1,0 +1,2 @@
+export ARTEX_EXEC_BASH=/bin/bash
+export HTTP_PROXY=http://artex-pace:artex-pace@127.0.0.1:8788

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "artex-guard"
+version = "0.2.0"
+description = "Free, local-first, offline checker for signs of ARTEX and similar agentic AI attack frameworks"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["security", "detection", "artex", "agentic-ai", "offline"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Operating System :: POSIX",
+  "Topic :: Security",
+]
+
+[project.scripts]
+artex-guard = "artex_guard.cli:main"
+
+[tool.setuptools]
+packages = ["artex_guard"]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+
+# Bundle the rules inside the package so pip and pipx installs find them from any folder.
+[tool.setuptools.package-data]
+artex_guard = ["rules/*.json"]
