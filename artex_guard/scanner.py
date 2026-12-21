@@ -280,7 +280,8 @@ class Scanner:
         --follow-symlinks) refuses a symlink swapped in after the directory listing.
         fstat on the open descriptor then confirms it really is a regular file.
         """
-        flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_CLOEXEC", 0)
+        flags = (os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_CLOEXEC", 0)
+                | getattr(os, "O_BINARY", 0))  # O_BINARY keeps Windows reads in binary mode
         if not self.follow_symlinks and hasattr(os, "O_NOFOLLOW"):
             flags |= os.O_NOFOLLOW
         try:

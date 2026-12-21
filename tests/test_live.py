@@ -403,14 +403,331 @@ class TestLiveCLI(LiveTestCase):
         self.assertIn("live", data)
         self.assertGreaterEqual(data["live"]["processes_inspected"], 1)
 
-    def test_version_is_0_3_0(self):
+    def test_version_is_0_3_1(self):
         from artex_guard import __version__
-        self.assertEqual(__version__, "0.3.0")
+        self.assertEqual(__version__, "0.3.1")
         code, out, _ = run_cli("--verify-self", "--json")
         self.assertEqual(code, 0, out)
         with open(os.path.join(ROOT, "MANIFEST.sha256"), encoding="utf-8") as fh:
             self.assertIn("artex_guard/live.py", fh.read())
 
+
+# ------------------------------------------------------------------ Windows --live (simulated Windows output)
+def win_row(pid, ppid, name, exe=None, cmdline=None):
+    return {"ProcessId": pid, "ParentProcessId": ppid, "Name": name, "ExecutablePath": exe, "CommandLine": cmdline}
+
+
+WIN_CIM_LIST = [
+    win_row(4, 0, "System", None, None),
+    win_row(800, 700, "python.exe", "C:\\Python312\\python.exe", '"C:\\Python312\\python.exe" -m http.server 8000'),
+    win_row(801, 700, "artx_runner.exe", "C:\\Windows\\Temp\\artx_runner.exe", '"C:\\Windows\\Temp\\artx_runner.exe" --serve'),
+    win_row(802, 700, "powershell.exe", "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            'powershell.exe -File "C:\\Users\\andy\\i1234_run.sh"'),
+    win_row(803, 700, "svchost.exe", None, None),  # protected process: no path or command line visible
+    win_row(804, 700, "bash.exe", "C:\\Program Files\\Git\\bin\\bash.exe", '"C:\\Program Files\\Git\\bin\\bash.exe" /tmp/artex-probe-01'),
+]
+
+WIN_TASKLIST = ('"System Idle Process","0","Services","0","8 K"\r\n'
+                '"System","4","Services","0","9,000 K"\r\n'
+                '"python.exe","800","Console","1","20,000 K"\r\n'
+                '"artx_runner.exe","801","Console","1","5,000 K"\r\n'
+                '"notepad.exe","805","Console","1","3,000 K"\r\n')
+
+WIN_NETSTAT_TCP = ("\r\nActive Connections\r\n\r\n"
+                   "  Proto  Local Address          Foreign Address        State           PID\r\n"
+                   "  TCP    0.0.0.0:8787           0.0.0.0:0              LISTENING       801\r\n"
+                   "  TCP    127.0.0.1:8788         0.0.0.0:0              LISTENING       800\r\n"
+                   "  TCP    0.0.0.0:445            0.0.0.0:0              LISTENING       4\r\n"
+                   "  TCP    127.0.0.1:8790         127.0.0.1:50000        ESTABLISHED     801\r\n"
+                   "  TCP    127.0.0.1:8787         127.0.0.1:50001        TIME_WAIT       0\r\n")
+WIN_NETSTAT_TCP6 = ("\r\nActive Connections\r\n\r\n"
+                    "  Proto  Local Address          Foreign Address        State           PID\r\n"
+                    "  TCP    [::]:8790              [::]:0                 LISTENING       801\r\n"
+                    "  TCP    [::1]:8787             [::]:0                 LISTENING       800\r\n"
+                    "  TCP    [::1]:8788             [::1]:50002            ESTABLISHED     800\r\n")
+WIN_NETSTAT_ALL = WIN_NETSTAT_TCP + WIN_NETSTAT_TCP6.split("PID\r\n", 1)[1] + "  UDP    0.0.0.0:8787           *:*                                    999\r\n"
+
+
+class TestLiveWindows(unittest.TestCase):
+    def setUp(self):
+        self.absent = tempfile.mkdtemp(prefix="artex_no_proc_")
+
+    def tearDown(self):
+        shutil.rmtree(self.absent, ignore_errors=True)
+
+    def fake_windows(self, cim=None, tasklist=None, netstat_tcp=None, netstat_tcp6=None, netstat_all=None,
+                     missing=(), errors=None, pwsh_cim=None):
+        """Return (runner, calls). Values may be str, bytes, an Exception instance, or None (command fails)."""
+        calls = []
+        errors = errors or {}
+
+        def reply(argv, value):
+            if isinstance(value, BaseException):
+                raise value
+            if value is None:
+                return subprocess.CompletedProcess(argv, 1, b"", b"failed")
+            if isinstance(value, str):
+                value = value.encode("utf-8")
+            return subprocess.CompletedProcess(argv, 0, value, b"")
+
+        def run(argv, **kw):
+            calls.append((list(argv), kw))
+            exe = argv[0]
+            if exe in missing:
+                raise FileNotFoundError(exe)
+            if exe in errors:
+                raise errors[exe]
+            if exe == "powershell.exe":
+                return reply(argv, cim)
+            if exe == "pwsh.exe":
+                return reply(argv, pwsh_cim)
+            if exe == "tasklist":
+                return reply(argv, tasklist)
+            if exe == "netstat":
+                if "-p" in argv:
+                    return reply(argv, netstat_tcp if argv[argv.index("-p") + 1] == "tcp" else netstat_tcp6)
+                return reply(argv, netstat_all)
+            raise AssertionError(f"unexpected command {argv}")
+        return run, calls
+
+    def scan(self, run, platform="win32", proc_root=None):
+        with mock.patch.object(live.subprocess, "run", side_effect=run):
+            return live.scan_live(load_rules(), proc_root=proc_root or os.path.join(self.absent, "proc"),
+                                  platform=platform)
+
+    @staticmethod
+    def pids(findings):
+        out = {}
+        for f in findings:
+            out.setdefault(f.path.split()[0], set()).add(f.rule_id)
+        return out
+
+    def test_cim_list_output_flags_artex_processes(self):
+        run, calls = self.fake_windows(cim=json.dumps(WIN_CIM_LIST), netstat_tcp=WIN_NETSTAT_TCP,
+                                       netstat_tcp6=WIN_NETSTAT_TCP6)
+        findings, stats = self.scan(run)
+        self.assertEqual(stats.method, "windows")
+        by = self.pids(findings)
+        self.assertIn("IOC-NAME-002", by.get("process:801", set()))
+        self.assertIn("IOC-NAME-013", by.get("process:802", set()))
+        self.assertIn("IOC-NAME-001", by.get("process:804", set()))
+        self.assertNotIn("process:800", by)
+        self.assertNotIn("process:803", by)
+        self.assertEqual(stats.processes_inspected, 6)
+        self.assertEqual(stats.warnings, [])
+        self.assertNotIn("tasklist", [c[0][0] for c in calls])
+
+    def test_windows_commands_are_fixed_lists_without_shell(self):
+        run, calls = self.fake_windows(cim=json.dumps(WIN_CIM_LIST), netstat_tcp="", netstat_tcp6="")
+        self.scan(run)
+        self.assertEqual(calls[0][0][:4], ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command"])
+        self.assertIn("Get-CimInstance", calls[0][0][4])
+        self.assertIn("Win32_Process", calls[0][0][4])
+        self.assertIn("ConvertTo-Json -Compress", calls[0][0][4])
+        self.assertIn(["netstat", "-ano", "-p", "tcp"], [c[0] for c in calls])
+        self.assertIn(["netstat", "-ano", "-p", "tcpv6"], [c[0] for c in calls])
+        for argv, kw in calls:
+            self.assertIsInstance(argv, list)
+            self.assertIs(kw.get("shell", False), False)
+            self.assertEqual(kw.get("timeout"), live.WINDOWS_COMMAND_TIMEOUT)
+
+    def test_cim_single_object_output(self):
+        run, _ = self.fake_windows(cim=json.dumps(WIN_CIM_LIST[2]), netstat_tcp="", netstat_tcp6="")
+        findings, stats = self.scan(run)
+        self.assertIn("IOC-NAME-002", self.pids(findings).get("process:801", set()))
+        self.assertEqual(stats.processes_inspected, 1)
+
+    def test_cim_null_fields_and_wrapped_list(self):
+        parsed = live.parse_windows_cim_json(json.dumps(win_row(803, 700, "svchost.exe")))
+        self.assertEqual(parsed[0][803].cmdline, "")
+        self.assertEqual(parsed[0][803].exe, "")
+        self.assertEqual(parsed[0][803].comm, "svchost.exe")
+        wrapped = json.dumps({"value": WIN_CIM_LIST, "Count": len(WIN_CIM_LIST)})
+        processes, parents = live.parse_windows_cim_json("\ufeff" + wrapped)
+        self.assertEqual(len(processes), 6)
+        self.assertEqual(parents[801], 700)
+        self.assertIsNone(live.parse_windows_cim_json("not json"))
+        self.assertIsNone(live.parse_windows_cim_json(""))
+        self.assertIsNone(live.parse_windows_cim_json("42"))
+        # Rows with bad or missing PIDs are ignored rather than crashing.
+        odd = live.parse_windows_cim_json(json.dumps([{"Name": "x"}, win_row("abc", 1, "y"), None, win_row(9, 1, "z.exe")]))
+        self.assertEqual(list(odd[0]), [9])
+
+    def test_quoted_windows_paths_with_spaces_are_split(self):
+        argv = live._windows_split_args('"C:\\Program Files\\artx dir\\tool.exe" --flag "a b"')
+        self.assertEqual(argv[0], "C:\\Program Files\\artx dir\\tool.exe")
+        self.assertEqual(live._basename(argv[0]), "tool.exe")
+
+    def test_self_and_parent_and_helper_children_are_skipped(self):
+        me, parent, helper = os.getpid(), os.getppid(), os.getpid() + 500000
+        rows = list(WIN_CIM_LIST) + [
+            win_row(me, parent, "python.exe", "C:\\Python312\\python.exe", "python.exe artex_guard.py --live /tmp/artx_runner"),
+            win_row(parent, 1, "python.exe", "C:\\Python312\\python.exe", "python.exe -m artex_guard --live"),
+            win_row(helper, me, "powershell.exe", None, "powershell.exe -NoProfile -Command Get-CimInstance Win32_Process"),
+        ]
+        run, _ = self.fake_windows(cim=json.dumps(rows), netstat_tcp="", netstat_tcp6="")
+        findings, stats = self.scan(run)
+        paths = {f.path.split()[0] for f in findings}
+        self.assertNotIn(f"process:{me}", paths)
+        self.assertNotIn(f"process:{parent}", paths)
+        self.assertNotIn(f"process:{helper}", paths)
+        self.assertEqual(stats.processes_skipped_self, 3)
+
+        # A parent that is not ARTEX Guard, and a non-helper child, are still checked.
+        rows = list(WIN_CIM_LIST) + [
+            win_row(me, parent, "python.exe", None, "python.exe artex_guard.py --live"),
+            win_row(parent, 1, "artx_runner.exe", None, "C:\\Windows\\Temp\\artx_runner.exe"),
+            win_row(helper, me, "artx_child.exe", None, "artx_child.exe"),
+        ]
+        run, _ = self.fake_windows(cim=json.dumps(rows), netstat_tcp="", netstat_tcp6="")
+        findings, stats = self.scan(run)
+        paths = {f.path.split()[0] for f in findings}
+        self.assertIn(f"process:{parent}", paths)
+        self.assertIn(f"process:{helper}", paths)
+        self.assertEqual(stats.processes_skipped_self, 1)
+
+    def test_own_listening_socket_is_skipped(self):
+        me = os.getpid()
+        rows = [win_row(me, 1, "python.exe", None, "python.exe artex_guard.py --live")]
+        net = ("  TCP    127.0.0.1:8787         0.0.0.0:0              LISTENING       %d\r\n" % me)
+        run, _ = self.fake_windows(cim=json.dumps(rows), netstat_tcp=net, netstat_tcp6="")
+        findings, _ = self.scan(run)
+        self.assertEqual(findings, [])
+
+    def test_pwsh_is_tried_when_powershell_is_missing(self):
+        run, calls = self.fake_windows(pwsh_cim=json.dumps(WIN_CIM_LIST), missing=("powershell.exe",),
+                                       netstat_tcp="", netstat_tcp6="")
+        findings, stats = self.scan(run)
+        self.assertIn("pwsh.exe", [c[0][0] for c in calls])
+        self.assertNotIn("tasklist", [c[0][0] for c in calls])
+        self.assertIn("IOC-NAME-002", self.pids(findings).get("process:801", set()))
+        self.assertEqual(stats.warnings, [])
+
+    def test_tasklist_fallback_when_powershell_fails(self):
+        run, calls = self.fake_windows(cim=None, pwsh_cim="garbage", tasklist=WIN_TASKLIST,
+                                       netstat_tcp=WIN_NETSTAT_TCP, netstat_tcp6=WIN_NETSTAT_TCP6)
+        findings, stats = self.scan(run)
+        self.assertIn(["tasklist", "/FO", "CSV", "/NH"], [c[0] for c in calls])
+        by = self.pids(findings)
+        self.assertIn("IOC-NAME-002", by.get("process:801", set()))
+        self.assertIn("pid 801 (artx_runner.exe)", [f.evidence for f in findings if f.path == "listen:tcp 0.0.0.0:8787"][0])
+        self.assertEqual(stats.processes_inspected, 5)
+        self.assertTrue(any("tasklist was used" in w and "full command lines" in w for w in stats.warnings), stats.warnings)
+
+    def test_tasklist_fallback_when_powershell_missing_or_denied(self):
+        for kwargs in ({"missing": ("powershell.exe", "pwsh.exe")},
+                       {"errors": {"powershell.exe": PermissionError("powershell.exe"),
+                                   "pwsh.exe": PermissionError("pwsh.exe")}},
+                       {"errors": {"powershell.exe": subprocess.TimeoutExpired("powershell.exe", 20),
+                                   "pwsh.exe": subprocess.TimeoutExpired("pwsh.exe", 20)}}):
+            run, _ = self.fake_windows(tasklist=WIN_TASKLIST, netstat_tcp="", netstat_tcp6="", **kwargs)
+            findings, stats = self.scan(run)
+            self.assertIn("IOC-NAME-002", self.pids(findings).get("process:801", set()), kwargs)
+            self.assertTrue(any("tasklist was used" in w for w in stats.warnings), stats.warnings)
+
+    def test_tasklist_parser_ignores_headers_and_messages(self):
+        text = ('"Image Name","PID","Session Name","Session#","Mem Usage"\r\n' + WIN_TASKLIST +
+                'INFO: No tasks are running which match the specified criteria.\r\n"broken\r\n')
+        procs = live.parse_tasklist_csv(text)
+        self.assertEqual(sorted(procs), [0, 4, 800, 801, 805])
+        self.assertEqual(procs[801].comm, "artx_runner.exe")
+
+    def test_netstat_parsing_ipv4_ipv6_and_states(self):
+        rows = live.parse_netstat_ano(WIN_NETSTAT_ALL)
+        got = sorted((s.family, s.address, s.port, pid) for s, pid in rows)
+        self.assertEqual(got, sorted([
+            ("tcp", "0.0.0.0", 8787, 801),
+            ("tcp", "127.0.0.1", 8788, 800),
+            ("tcp", "0.0.0.0", 445, 4),
+            ("tcp6", "::", 8790, 801),
+            ("tcp6", "::1", 8787, 800),
+        ]))
+        zoned = live.parse_netstat_ano("  TCP    [::1%0]:8788            [::]:0                 LISTENING       7\n")
+        self.assertEqual([(s.address, s.port) for s, _ in zoned], [("::1", 8788)])
+        self.assertEqual(live.parse_netstat_ano("  TCP    junk            x   LISTENING   7\n  TCP  a:b c LISTENING 7\n"), [])
+
+    def test_netstat_end_to_end_links_pids_and_dedups(self):
+        # Combined fallback output repeats rows; duplicates must be removed.
+        run, calls = self.fake_windows(cim=json.dumps(WIN_CIM_LIST), netstat_all=WIN_NETSTAT_ALL + WIN_NETSTAT_TCP)
+        findings, stats = self.scan(run)
+        self.assertIn(["netstat", "-ano"], [c[0] for c in calls])
+        ports = {(f.path, f.rule_id, f.severity) for f in findings if f.path.startswith("listen:")}
+        self.assertEqual(ports, {
+            ("listen:tcp 0.0.0.0:8787", "IOC-PORT-001", "medium"),
+            ("listen:tcp 127.0.0.1:8788", "IOC-PORT-002", "low"),
+            ("listen:tcp6 [::]:8790", "IOC-PORT-001", "medium"),
+            ("listen:tcp6 [::1]:8787", "IOC-PORT-002", "low"),
+        })
+        owner = [f for f in findings if f.path == "listen:tcp 0.0.0.0:8787"][0]
+        self.assertIn("pid 801 (artx_runner.exe)", owner.evidence)
+        self.assertEqual(stats.listening_sockets_checked, 5)
+        self.assertEqual(stats.socket_owners_mapped, 5)
+
+    def test_separate_tcp_and_tcpv6_netstat(self):
+        run, calls = self.fake_windows(cim=json.dumps(WIN_CIM_LIST), netstat_tcp=WIN_NETSTAT_TCP,
+                                       netstat_tcp6=WIN_NETSTAT_TCP6)
+        findings, stats = self.scan(run)
+        self.assertNotIn(["netstat", "-ano"], [c[0] for c in calls])
+        self.assertEqual(len([f for f in findings if f.path.startswith("listen:")]), 4)
+        self.assertEqual(stats.listening_sockets_checked, 5)
+
+    def test_utf16_powershell_output_is_decoded(self):
+        raw = b"\xff\xfe" + json.dumps(WIN_CIM_LIST).encode("utf-16-le")
+        run, _ = self.fake_windows(cim=raw, netstat_tcp="", netstat_tcp6="")
+        findings, stats = self.scan(run)
+        self.assertIn("IOC-NAME-002", self.pids(findings).get("process:801", set()))
+        self.assertEqual(stats.processes_inspected, 6)
+
+    def test_cygwin_platform_uses_windows_path(self):
+        run, _ = self.fake_windows(cim=json.dumps(WIN_CIM_LIST), netstat_tcp="", netstat_tcp6="")
+        _, stats = self.scan(run, platform="cygwin")
+        self.assertEqual(stats.method, "windows")
+
+    def test_custom_proc_fixture_still_used_on_windows(self):
+        fp = FakeProc()
+        try:
+            fp.proc(10, ["/sbin/init"])
+            run, calls = self.fake_windows()
+            _, stats = self.scan(run, proc_root=fp.root)
+            self.assertEqual(stats.method, "proc")
+            self.assertEqual(calls, [])
+        finally:
+            fp.cleanup()
+
+    def test_all_windows_commands_failing_never_crashes(self):
+        failures = [
+            {"missing": ("powershell.exe", "pwsh.exe", "tasklist", "netstat")},
+            {"errors": {n: PermissionError(n) for n in ("powershell.exe", "pwsh.exe", "tasklist", "netstat")}},
+            {"errors": {n: subprocess.TimeoutExpired(n, 20) for n in ("powershell.exe", "pwsh.exe", "tasklist", "netstat")}},
+            {"errors": {n: OSError(n) for n in ("powershell.exe", "pwsh.exe", "tasklist", "netstat")}},
+            {},  # every command exits non-zero with no output
+        ]
+        for kwargs in failures:
+            run, _ = self.fake_windows(**kwargs)
+            findings, stats = self.scan(run)
+            self.assertEqual(findings, [], kwargs)
+            self.assertEqual(stats.method, "windows")
+            self.assertTrue(any("could not list Windows processes" in w for w in stats.warnings), stats.warnings)
+            self.assertTrue(any("listening sockets were not checked" in w for w in stats.warnings), stats.warnings)
+            self.assertTrue(any("no processes could be inspected" in w for w in stats.warnings), stats.warnings)
+
+    def test_netstat_failure_keeps_process_results(self):
+        run, _ = self.fake_windows(cim=json.dumps(WIN_CIM_LIST), missing=("netstat",))
+        findings, stats = self.scan(run)
+        self.assertIn("IOC-NAME-002", self.pids(findings).get("process:801", set()))
+        self.assertTrue(any("netstat is not installed" in w for w in stats.warnings), stats.warnings)
+
+    def test_cli_live_on_windows_outputs_json(self):
+        run, _ = self.fake_windows(cim=json.dumps(WIN_CIM_LIST), netstat_tcp=WIN_NETSTAT_TCP,
+                                   netstat_tcp6=WIN_NETSTAT_TCP6)
+        with mock.patch.object(live.subprocess, "run", side_effect=run), \
+                mock.patch.object(live, "DEFAULT_PROC_ROOT", os.path.join(self.absent, "proc")), \
+                mock.patch.object(live.sys, "platform", "win32"):
+            code, out, err = run_cli("--live", "--json")
+        self.assertEqual(code, 1, out + err)
+        data = json.loads(out)
+        self.assertEqual(data["live"]["method"], "windows")
+        self.assertEqual(data["live"]["processes_inspected"], 6)
 
 if __name__ == "__main__":
     unittest.main()

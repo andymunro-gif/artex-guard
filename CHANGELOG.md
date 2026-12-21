@@ -2,6 +2,17 @@
 
 All notable changes to ARTEX Guard are listed here.
 
+## v0.3.1 (22 Dec 2026)
+
+Windows support for --live:
+
+- --live now works on Windows. Processes are listed read-only with PowerShell Get-CimInstance Win32_Process (powershell.exe, then pwsh.exe), falling back to tasklist /FO CSV /NH with a warning that full command lines were not checked. Listening TCP sockets are read with netstat -ano -p tcp and netstat -ano -p tcpv6, or netstat -ano if those fail, keeping only LISTENING rows, handling IPv4 and IPv6 addresses such as [::]:8787 and [::1]:8787, removing duplicates and linking each PID to its process.
+- Windows helper commands run as fixed argument lists without a shell, with a timeout and bounded output. Missing, denied or timed out commands produce warnings instead of errors.
+- Self-exclusion on Windows skips ARTEX Guard's own process, its parent when that parent is an ARTEX Guard invocation, and its own PowerShell, tasklist or netstat helper if one is still listed.
+- Files are opened with O_BINARY where it exists, so Windows reads stay in binary mode.
+- File and log scanning works on Linux, macOS and Windows. Windows --live is verified by unit tests with simulated Windows output, not yet on a real Windows machine by the maintainer.
+- Added tests for the Windows PowerShell JSON list and single object output, null fields, the tasklist fallback, netstat parsing, error and timeout handling, and end-to-end Windows --live runs with mocked commands.
+
 ## v0.3.0 (22 Dec 2026)
 
 Read-only live triage:

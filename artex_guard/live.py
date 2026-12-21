@@ -5,6 +5,9 @@ Design notes
 * Read only. Nothing is killed, changed or connected to. On Linux the check reads
   /proc directly. On macOS and BSD (no /proc) it runs the fixed commands
   "ps -eo pid=,comm=,args=" and "lsof -nP -iTCP -sTCP:LISTEN" without a shell.
+  On Windows it runs the fixed, read-only commands PowerShell Get-CimInstance
+  Win32_Process (or tasklist /FO CSV /NH as a fallback) and netstat -ano, also
+  without a shell.
 * Offline. No sockets are opened by this module and no network calls are made.
 * Not a memory scanner. It looks at process command lines, names, executable
   paths and the kernel's list of listening sockets. It never reads process memory.
@@ -13,8 +16,12 @@ Design notes
 """
 from __future__ import annotations
 
+import csv
+import io
 import ipaddress
+import json
 import os
+import shlex
 import re
 import subprocess
 import sys
@@ -28,6 +35,8 @@ MAX_PROC_FILE_BYTES = 64 * 1024 * 1024  # cap on /proc/net/tcp and /proc/net/tcp
 MAX_TEXT_CHARS = 64 * 1024         # cap on characters matched per process
 MAX_TOKENS = 512                   # cap on command line tokens inspected per process
 COMMAND_TIMEOUT = 5                # seconds for the macOS and BSD helper commands
+WINDOWS_COMMAND_TIMEOUT = 20       # seconds for each Windows helper command (CIM queries can be slow)
+MAX_COMMAND_OUTPUT_CHARS = 32 * 1024 * 1024  # cap on helper command output that is parsed
 
 # Public ARTEX default ports, taken from the existing port rules IOC-PORT-001 and IOC-PORT-002
 # (Censys 8787, ThreatDefence source review 8788, Vectoral 8790).
@@ -44,7 +53,7 @@ SELF_MARKERS = {"artex_guard", "artex_guard.py", "artex-guard"}
 
 @dataclass
 class LiveStats:
-    method: str = ""                       # "proc" on Linux, "ps+lsof" on macOS and BSD
+    method: str = ""                       # "proc" on Linux, "ps+lsof" on macOS and BSD, "windows" on Windows
     processes_inspected: int = 0
     processes_unreadable: int = 0          # command line or name could not be read (permission or vanished)
     processes_skipped_self: int = 0
@@ -345,6 +354,262 @@ def parse_lsof(text: str) -> list:
     return out
 
 
+# ------------------------------------------------------------------ Windows (PowerShell CIM or tasklist, plus netstat)
+WINDOWS_PS_QUERY = ("Get-CimInstance -ClassName Win32_Process | "
+                    "Select-Object ProcessId,ParentProcessId,Name,ExecutablePath,CommandLine | "
+                    "ConvertTo-Json -Compress")
+WINDOWS_PS_EXE_NAMES = ("powershell.exe", "pwsh.exe")
+WINDOWS_HELPER_NAMES = {"powershell", "powershell.exe", "pwsh", "pwsh.exe",
+                        "tasklist", "tasklist.exe", "netstat", "netstat.exe"}
+
+
+def _is_windows(platform: str) -> bool:
+    # sys.platform is "win32" on Windows and "cygwin" under Cygwin.
+    return platform.startswith("win") or platform.startswith("cygwin")
+
+
+def _run_windows_command(argv: list, stats: LiveStats, quiet: bool = False):
+    """Run one fixed Windows helper command without a shell. Returns stdout text, or None on any failure.
+
+    quiet=True records no warning, for attempts that have a fallback (PowerShell before tasklist).
+    Only the first MAX_COMMAND_OUTPUT_CHARS characters of the output are parsed.
+    """
+    def warn(msg):
+        if not quiet:
+            stats.warnings.append(msg)
+
+    name = argv[0]
+    try:
+        proc = subprocess.run(argv, shell=False, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                              stderr=subprocess.DEVNULL, timeout=WINDOWS_COMMAND_TIMEOUT, check=False)
+    except FileNotFoundError:
+        warn(f"live: {name} is not installed, so that live check was skipped")
+        return None
+    except PermissionError:
+        warn(f"live: not allowed to run {name}, so that live check was skipped")
+        return None
+    except subprocess.TimeoutExpired:
+        warn(f"live: {name} did not finish within {WINDOWS_COMMAND_TIMEOUT} seconds, so that live check was skipped")
+        return None
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        warn(f"live: could not run {name}: {getattr(exc, 'strerror', None) or exc}")
+        return None
+    raw = proc.stdout or b""
+    if isinstance(raw, str):
+        text = raw
+    else:
+        raw = raw[:MAX_COMMAND_OUTPUT_CHARS * 4]
+        # Windows console tools may write UTF-8, the OEM code page or (PowerShell 5 with redirection) UTF-16.
+        if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+            text = raw.decode("utf-16", errors="replace")
+        elif b"\x00" in raw[:256]:
+            text = raw.decode("utf-16-be" if raw[:1] == b"\x00" else "utf-16-le", errors="replace")
+        else:
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                text = raw.decode("mbcs" if sys.platform.startswith("win") else "cp1252", errors="replace")
+    text = text.lstrip("\ufeff")[:MAX_COMMAND_OUTPUT_CHARS]
+    if proc.returncode != 0 and not text.strip():
+        warn(f"live: {name} failed (exit code {proc.returncode}), so that live check was skipped")
+        return None
+    return text
+
+
+def _windows_split_args(cmdline: str) -> list:
+    try:
+        parts = shlex.split(cmdline, posix=False)
+    except ValueError:
+        parts = cmdline.split()
+    return [p.strip("\"'") for p in parts if p.strip("\"'")]
+
+
+def _as_int(value):
+    if isinstance(value, bool) or value is None:
+        return None
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_windows_cim_json(text: str):
+    """Parse PowerShell 'Get-CimInstance Win32_Process | ConvertTo-Json -Compress' output.
+
+    Returns (processes, parents) where processes maps pid -> ProcessInfo and parents maps pid -> ppid,
+    or None if the text is not usable JSON.
+    """
+    text = (text or "").strip().lstrip("\ufeff").strip()
+    if not text:
+        return None
+    try:
+        data = json.loads(text)
+    except ValueError:
+        return None
+    if isinstance(data, dict):
+        if "ProcessId" not in data and isinstance(data.get("value"), list):
+            data = data["value"]  # some PowerShell versions wrap arrays
+        else:
+            data = [data]  # a single process is written as one JSON object, not a list
+    if not isinstance(data, list):
+        return None
+    processes, parents = {}, {}
+    for row in data:
+        if not isinstance(row, dict):
+            continue
+        pid = _as_int(row.get("ProcessId"))
+        if pid is None or pid < 0:
+            continue
+        name = row.get("Name")
+        exe = row.get("ExecutablePath")
+        cmdline = row.get("CommandLine")
+        info = ProcessInfo(pid=pid)
+        info.comm = name.strip() if isinstance(name, str) else ""
+        info.exe = exe.strip() if isinstance(exe, str) else ""
+        info.cmdline = cmdline.strip() if isinstance(cmdline, str) else ""
+        info.argv = _windows_split_args(info.cmdline) if info.cmdline else ([info.exe] if info.exe else [])
+        if not info.comm and info.exe:
+            info.comm = _basename(info.exe)
+        processes[pid] = info
+        ppid = _as_int(row.get("ParentProcessId"))
+        if ppid is not None:
+            parents[pid] = ppid
+    return processes, parents
+
+
+def parse_tasklist_csv(text: str) -> dict:
+    """Parse 'tasklist /FO CSV /NH' output (image name, PID, ...) into pid -> ProcessInfo."""
+    processes = {}
+    try:
+        rows = list(csv.reader(io.StringIO(text or "")))
+    except csv.Error:
+        rows = []
+    for row in rows:
+        if len(row) < 2:
+            continue
+        name, pid_text = row[0].strip(), row[1].strip()
+        if not pid_text.isdigit():
+            continue  # header row (localised headers included) or an INFO/ERROR message
+        pid = int(pid_text)
+        processes[pid] = ProcessInfo(pid=pid, comm=name, cmdline="", exe="", argv=[name] if name else [])
+    return processes
+
+
+def _split_windows_endpoint(endpoint: str):
+    """Split '0.0.0.0:8787', '[::]:8787' or '[::1]:8787' into (address, port), or None."""
+    endpoint = endpoint.strip()
+    if ":" not in endpoint:
+        return None
+    addr, port_text = endpoint.rsplit(":", 1)
+    if not port_text.isdigit():
+        return None
+    addr = addr.strip()
+    if addr.startswith("[") and addr.endswith("]"):
+        addr = addr[1:-1]
+    if "%" in addr:
+        addr = addr.split("%", 1)[0]  # IPv6 zone or scope id, for example [::1%0]
+    return addr, int(port_text)
+
+
+def parse_netstat_ano(text: str) -> list:
+    """Parse 'netstat -ano' output into (ListenSocket, pid) pairs, keeping only TCP rows in LISTENING state."""
+    out = []
+    for line in (text or "").splitlines():
+        cols = line.split()
+        if len(cols) < 5 or cols[0].upper() not in ("TCP", "TCPV6"):
+            continue  # header, UDP rows or junk
+        if cols[3].upper() != "LISTENING":
+            continue
+        if not cols[4].isdigit():
+            continue
+        local = _split_windows_endpoint(cols[1])
+        if local is None:
+            continue
+        address, port = local
+        family = "tcp6" if (":" in address or cols[0].upper() == "TCPV6") else "tcp"
+        out.append((ListenSocket(family=family, address=address, port=port), int(cols[4])))
+    return out
+
+
+def _collect_windows_processes(stats: LiveStats):
+    parents = {}
+    for exe in WINDOWS_PS_EXE_NAMES:
+        out = _run_windows_command([exe, "-NoProfile", "-NonInteractive", "-Command", WINDOWS_PS_QUERY],
+                                   stats, quiet=True)
+        if out is None:
+            continue
+        parsed = parse_windows_cim_json(out)
+        if parsed is not None and parsed[0]:
+            return parsed[0], parsed[1], "cim"
+    out = _run_windows_command(["tasklist", "/FO", "CSV", "/NH"], stats)
+    if out is not None:
+        processes = parse_tasklist_csv(out)
+        if processes:
+            stats.warnings.append("live: PowerShell process details were unavailable, so tasklist was used and "
+                                  "full command lines and executable paths were not checked (process names only)")
+            return processes, parents, "tasklist"
+    stats.warnings.append("live: could not list Windows processes with PowerShell or tasklist, "
+                          "so the live process check is incomplete")
+    return {}, parents, "none"
+
+
+def _collect_windows_sockets(stats: LiveStats, processes: dict) -> list:
+    outputs = []
+    failed = False
+    for proto in ("tcp", "tcpv6"):
+        out = _run_windows_command(["netstat", "-ano", "-p", proto], stats, quiet=True)
+        if out is None:
+            failed = True
+        else:
+            outputs.append(out)
+    if failed:
+        # One address family failed, so also read the combined table (duplicates are removed below).
+        out = _run_windows_command(["netstat", "-ano"], stats, quiet=bool(outputs))
+        if out is not None:
+            outputs.append(out)
+        elif outputs:
+            stats.warnings.append("live: one netstat query failed, so Windows listening sockets may be incomplete")
+    if not outputs:
+        out = _run_windows_command(["netstat", "-ano"], stats)
+        if out is not None:
+            outputs.append(out)
+        else:
+            stats.warnings.append("live: netstat output was unavailable, so Windows listening sockets were not checked")
+            return []
+    sockets, seen = [], set()
+    for text in outputs:
+        for sock, pid in parse_netstat_ano(text):
+            key = (sock.family, sock.address.lower(), sock.port, pid)
+            if key in seen:
+                continue
+            seen.add(key)
+            owner = processes.get(pid)
+            sock.owners = [(pid, owner.comm if owner is not None else "")]
+            sockets.append(sock)
+    stats.listening_sockets_checked = len(sockets)
+    stats.socket_owners_mapped = sum(1 for s in sockets if s.owners and s.owners[0][0] in processes)
+    return sockets
+
+
+def _windows_self_pids(processes: dict, parents: dict) -> set:
+    skip = _self_pids("", processes)
+    me = os.getpid()
+    for pid, ppid in parents.items():
+        if ppid == me and pid != me:
+            info = processes.get(pid)
+            if info is not None and _basename(info.comm or info.exe).lower() in WINDOWS_HELPER_NAMES:
+                skip.add(pid)  # our own PowerShell, tasklist or netstat helper, if it is still listed
+    return skip
+
+
+def _scan_live_windows(rules: dict, stats: LiveStats):
+    stats.method = "windows"
+    processes, parents, _source = _collect_windows_processes(stats)
+    sockets = _collect_windows_sockets(stats, processes)
+    skip = _windows_self_pids(processes, parents)
+    return processes, sockets, skip
+
+
 # ------------------------------------------------------------------ matching
 def _is_loopback(address: str) -> bool:
     a = address.lower()
@@ -487,11 +752,10 @@ def scan_live(rules: dict, proc_root: str = None, platform: str = None):
                     s.owners = owners[s.inode]
                     stats.socket_owners_mapped += 1
         skip = _self_pids(proc_root, processes)
+    elif _is_windows(platform):
+        processes, sockets, skip = _scan_live_windows(rules, stats)
     else:
         stats.method = "ps+lsof"
-        if platform.startswith("win"):
-            stats.warnings.append("live: --live supports Linux (/proc) and macOS or BSD (ps and lsof); this platform was not checked")
-            return findings, stats
         ps_out = _run_command(["ps", "-eo", "pid=,comm=,args="], stats)
         if ps_out is not None:
             for info in parse_ps(ps_out):

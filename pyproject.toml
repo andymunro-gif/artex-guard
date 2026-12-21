@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "artex-guard"
-version = "0.3.0"
+version = "0.3.1"
 description = "Free, local-first, offline checker for signs of ARTEX and similar agentic AI attack frameworks"
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -15,6 +15,8 @@ classifiers = [
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
   "Operating System :: POSIX",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
   "Topic :: Security",
 ]
 
