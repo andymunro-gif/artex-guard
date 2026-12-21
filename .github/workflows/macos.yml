@@ -1,0 +1,46 @@
+# Separate macOS CI workflow for ARTEX Guard so GitHub macOS runner capacity
+# timeouts do not affect the main Linux and Windows CI badge.
+name: macOS CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest]
+        python: ["3.10", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Run tests
+        run: python -W error -m unittest discover -s tests -v
+
+      - name: Verify self-integrity
+        run: python -I artex_guard.py --verify-self
+
+      # Exit code 0 (clean) or 1 (findings) is fine, because a runner may have a benign
+      # listener on 8787, 8788 or 8790. Exit code 2 would mean an error or crash.
+      - name: Live smoke test (read only)
+        shell: bash
+        run: |
+          code=0
+          python -I artex_guard.py --live --json > live_smoke.json || code=$?
+          echo "--live exit code: $code"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 1 ]; then
+            cat live_smoke.json
+            exit 1
+          fi
+          python -c "import json; data = json.load(open('live_smoke.json', encoding='utf-8')); print('live method:', data['live']['method'], '| processes inspected:', data['live']['processes_inspected'], '| warnings:', data['warnings'])"

@@ -1,5 +1,6 @@
 # CI for ARTEX Guard: runs the offline test suite, the self-integrity check and a
-# read-only --live smoke test on Linux, macOS and Windows.
+# read-only --live smoke test on Linux and Windows. macOS runs in macos.yml so
+# GitHub macOS runner queue timeouts do not break the main CI status.
 name: CI
 
 on:
@@ -14,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         python: ["3.10", "3.12"]
     runs-on: ${{ matrix.os }}
     steps:
