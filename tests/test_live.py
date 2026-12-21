@@ -172,6 +172,7 @@ class TestLiveProcesses(LiveTestCase):
         self.assertIn("IOC-NAME-002", {f.rule_id for f in findings})
         self.assertEqual(stats.processes_skipped_self, 1)
 
+    @unittest.skipIf(os.name == "nt", "chmod cannot make a file unreadable on Windows")
     @unittest.skipIf(IS_ROOT, "root can read mode 000 files")
     def test_permission_error_is_counted_not_crashed(self):
         self.benign()

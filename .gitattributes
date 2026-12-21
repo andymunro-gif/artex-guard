@@ -1,0 +1,4 @@
+# Keep LF line endings on every checkout, including Windows, so MANIFEST.sha256 hashes match.
+* text=auto eol=lf
+*.png binary
+*.bin binary

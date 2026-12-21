@@ -262,6 +262,7 @@ class TestTerminalEscapes(TempDirCase):
         self.assertIn("\\x1b", clean)
         self.assertIn("\t", clean)  # tabs are harmless and kept
 
+    @unittest.skipIf(os.name == "nt", "Windows does not allow escape or carriage return characters in file names")
     def test_crafted_filename_and_line_do_not_emit_escapes(self):
         evil = self.path("artx_\x1b[2J\x1b[1;1Hhidden\r.txt")
         with open(evil, "w") as fh:
@@ -424,7 +425,7 @@ class TestBundledRules(unittest.TestCase):
             env = dict(os.environ, PYTHONPATH=tmp)
             benign = os.path.join(HERE, "fixtures", "benign")
             p = subprocess.run([sys.executable, "-m", "artex_guard", benign, "--json"],
-                               cwd="/tmp", env=env, capture_output=True, text=True)
+                               cwd=tempfile.gettempdir(), env=env, capture_output=True, text=True)
             self.assertEqual(p.returncode, 0, p.stdout + p.stderr)
             data = json.loads(p.stdout)
             self.assertEqual(data["finding_count"], 0)
@@ -432,11 +433,11 @@ class TestBundledRules(unittest.TestCase):
             # And it still detects, proving the bundled rules were actually loaded.
             suspicious = os.path.join(HERE, "fixtures", "suspicious")
             p = subprocess.run([sys.executable, "-m", "artex_guard", suspicious, "--json"],
-                               cwd="/tmp", env=env, capture_output=True, text=True)
+                               cwd=tempfile.gettempdir(), env=env, capture_output=True, text=True)
             self.assertEqual(p.returncode, 1, p.stdout + p.stderr)
             self.assertGreater(json.loads(p.stdout)["finding_count"], 10)
             p = subprocess.run([sys.executable, "-m", "artex_guard", "--list-rules"],
-                               cwd="/tmp", env=env, capture_output=True, text=True)
+                               cwd=tempfile.gettempdir(), env=env, capture_output=True, text=True)
             self.assertEqual(p.returncode, 0, p.stderr)
             self.assertIn("IOC-NAME-001", p.stdout)
         finally:

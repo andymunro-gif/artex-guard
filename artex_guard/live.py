@@ -30,6 +30,7 @@ from dataclasses import dataclass, field
 from .scanner import _clip, _make_finding
 
 DEFAULT_PROC_ROOT = "/proc"
+SYSTEM_PROC_ROOT = "/proc"   # fixed, unlike DEFAULT_PROC_ROOT which tests may point at a fixture
 MAX_CMDLINE_BYTES = 1024 * 1024     # cap on bytes read from one /proc/<pid>/cmdline
 MAX_PROC_FILE_BYTES = 64 * 1024 * 1024  # cap on /proc/net/tcp and /proc/net/tcp6 reads
 MAX_TEXT_CHARS = 64 * 1024         # cap on characters matched per process
@@ -719,7 +720,9 @@ def scan_live(rules: dict, proc_root: str = None, platform: str = None):
     platform = platform or sys.platform
     if proc_root is None:
         proc_root = DEFAULT_PROC_ROOT
-    use_proc = os.path.isdir(proc_root) and (proc_root != DEFAULT_PROC_ROOT or platform.startswith("linux"))
+    # A /proc folder other than the system /proc is a test fixture or override, so read it on any platform.
+    use_proc = os.path.isdir(proc_root) and (os.path.normpath(proc_root) != SYSTEM_PROC_ROOT
+                                            or platform.startswith("linux"))
     processes = {}
     sockets = []
 

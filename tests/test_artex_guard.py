@@ -173,6 +173,7 @@ class TestSafetyLimits(unittest.TestCase):
         findings, s = scan(os.path.join(SUS, "access.log"), max_bytes=10)
         self.assertEqual(s.stats.truncated_files, 1)
 
+    @unittest.skipIf(os.name == "nt", "chmod cannot make a file unreadable on Windows")
     @unittest.skipIf(hasattr(os, "geteuid") and os.geteuid() == 0, "root ignores file permissions")
     def test_permission_error_is_a_warning(self):
         tmp = tempfile.mkdtemp()
