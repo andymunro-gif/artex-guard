@@ -2,11 +2,17 @@
 
 All notable changes to ARTEX Guard are listed here.
 
-## Unreleased
+## v0.3.0 (22 Dec 2026)
 
-- Moved the rules file from rules/indicators.json to artex_guard/rules/indicators.json so it is bundled inside the package. pip and pipx installs now find the rules from any working directory, with an importlib.resources fallback for unusual installs.
-- Updated scanner.py, tools_build_rules.py, the self-integrity manifest and pyproject.toml package data for the new location, and removed the old root rules/ folder.
-- Added a test that runs only the copied artex_guard/ package from /tmp.
+Read-only live triage:
+
+- Added --live, which checks running process command lines, process names and executable paths against the existing indicators, and checks listening TCP sockets against the public ARTEX ports 8787, 8788 and 8790. It can run on its own (python3 artex_guard.py --live) or together with a file scan.
+- Linux reads /proc directly. macOS and BSD use ps and lsof without a shell, with a 5 second timeout and graceful warnings if they are missing or denied.
+- --live is read only and offline. It does not read raw process memory, and it skips its own process.
+- Unreadable or vanished processes are counted and reported as warnings instead of errors.
+- Human output shows live counts (processes inspected, listening TCP sockets checked), and JSON output adds a "live" section. Exit codes stay 0 clean, 1 findings, 2 error.
+- artex_guard/live.py is covered by MANIFEST.sha256 and --verify-self.
+- Added tests/test_live.py with synthetic /proc trees, port table parsing, fallback command handling and CLI end-to-end checks.
 
 ## v0.2.0 (21 Dec 2026)
 

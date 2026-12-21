@@ -15,6 +15,7 @@ import sys
 from . import __version__
 from . import integrity
 from .integrity import verify_manifest, write_manifest
+from .live import scan_live
 from .scanner import (DEFAULT_MAX_DEPTH, DEFAULT_MAX_FILES, DEFAULT_MAX_HASH_BYTES, DEFAULT_MAX_SCAN_BYTES,
                       DEFAULT_RULES_PATH, RuleError, Scanner, filter_severity, finding_to_dict,
                       load_rules, sanitise_for_terminal, sort_findings, stats_to_dict)
@@ -28,6 +29,9 @@ def build_parser() -> argparse.ArgumentParser:
         description="Offline, read-only checker for signs of ARTEX and similar agentic AI attack frameworks.",
         epilog="Exit codes: 0 clean, 1 findings, 2 error. No network calls, no telemetry.")
     p.add_argument("paths", nargs="*", help="files or folders to scan")
+    p.add_argument("--live", action="store_true",
+                   help="also check running process command lines and listening TCP ports (read only, "
+                        "no memory reads); can be used with no paths for a live-only check")
     p.add_argument("--json", action="store_true", help="print results as JSON")
     p.add_argument("--severity", choices=["low", "medium", "high"], default="low",
                    help="only report findings at or above this severity (default: low)")
@@ -86,8 +90,8 @@ def main(argv=None) -> int:
         print(f"IOC-HASH       -      verified_public_ioc    {len(rules['sha256'])} SHA-256 hashes")
         return EXIT_CLEAN
 
-    if not args.paths:
-        print("error: give at least one file or folder to scan (or use --list-rules or --verify-self)", file=sys.stderr)
+    if not args.paths and not args.live:
+        print("error: give at least one file or folder to scan (or use --live, --list-rules or --verify-self)", file=sys.stderr)
         return EXIT_ERROR
     for name in ("max_files", "max_depth", "max_scan_bytes", "max_hash_mb"):
         if getattr(args, name) < 0:
@@ -98,8 +102,12 @@ def main(argv=None) -> int:
                       max_scan_bytes=args.max_scan_bytes,
                       max_hash_bytes=args.max_hash_mb * 1024 * 1024, follow_symlinks=args.follow_symlinks,
                       burst_lines=args.burst_lines)
+    live_stats = None
     try:
-        findings = scanner.scan(args.paths)
+        findings = scanner.scan(args.paths) if args.paths else []
+        if args.live:
+            live_findings, live_stats = scan_live(rules)
+            findings = findings + live_findings
     except KeyboardInterrupt:
         print("error: interrupted", file=sys.stderr)
         return EXIT_ERROR
@@ -112,9 +120,11 @@ def main(argv=None) -> int:
     findings = sort_findings(filter_severity(findings, args.severity))
     safe = sanitise_for_terminal
 
+    warnings = list(st.warnings) + (list(live_stats.warnings) if live_stats is not None else [])
+
     if args.json:
         # json.dumps with ensure_ascii escapes every control character, so JSON output is terminal safe.
-        print(json.dumps({
+        payload = {
             "tool": "artex-guard",
             "version": __version__,
             "rules_version": rules.get("version"),
@@ -123,9 +133,14 @@ def main(argv=None) -> int:
             "finding_count": len(findings),
             "findings": [finding_to_dict(f) for f in findings],
             "limits_hit": st.limits_hit,
-            "warnings": st.warnings,
+            "warnings": warnings,
             "stats": stats_to_dict(scanner.stats),
-        }, indent=2, ensure_ascii=True))
+        }
+        if live_stats is not None:
+            live_dict = stats_to_dict(live_stats)
+            live_dict.pop("warnings", None)
+            payload["live"] = dict({"enabled": True}, **live_dict)
+        print(json.dumps(payload, indent=2, ensure_ascii=True))
     else:
         for f in findings:
             where = f.path + (f":{f.line}" if f.line else "")
@@ -134,14 +149,20 @@ def main(argv=None) -> int:
             print(f"         evidence: {safe(f.evidence)}")
             print(f"         source: {safe(f.source)} <{safe(f.source_url)}>")
         # Warnings go to stdout so they stay next to the results, and limit warnings stand out.
-        for w in st.warnings:
+        for w in warnings:
             print(f"warning: {safe(w)}")
         if st.limits_hit:
             print(f"WARNING: scan limits reached ({', '.join(st.limits_hit)}). Some content was NOT checked.")
-        print(f"Scanned {st.files_scanned} files in {st.dirs_seen} folders. "
-              f"Findings ({args.severity}+): {len(findings)}. "
-              f"Skipped: {st.skipped_symlinks} symlinks, {st.skipped_special} special files. "
-              f"Truncated: {st.truncated_files}.")
+        if args.paths or not args.live:
+            print(f"Scanned {st.files_scanned} files in {st.dirs_seen} folders. "
+                  f"Findings ({args.severity}+): {len(findings)}. "
+                  f"Skipped: {st.skipped_symlinks} symlinks, {st.skipped_special} special files. "
+                  f"Truncated: {st.truncated_files}.")
+        if live_stats is not None:
+            print(f"Live check ({live_stats.method}): inspected {live_stats.processes_inspected} processes, "
+                  f"checked {live_stats.listening_sockets_checked} listening TCP sockets. "
+                  f"Unreadable processes: {live_stats.processes_unreadable}. "
+                  f"Findings ({args.severity}+): {len(findings)}.")
         if not findings:
             print("No findings at this severity. Absence of a match does not prove a system is clean.")
 

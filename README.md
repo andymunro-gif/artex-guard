@@ -1,6 +1,6 @@
-# ARTEX Guard v0.2
+# ARTEX Guard v0.3
 
-A free, local-first, open-source checker for signs of **ARTEX** and similar agentic AI attack frameworks. It reads files, logs, shell histories and agent or MCP configs on your own machine and reports anything that matches publicly reported ARTEX indicators or behaviours.
+A free, local-first, open-source checker for signs of **ARTEX** and similar agentic AI attack frameworks. It reads files, logs, shell histories and agent or MCP configs on your own machine, and with --live it also checks running process command lines and listening TCP ports, and reports anything that matches publicly reported ARTEX indicators or behaviours.
 
 - Standard library Python 3.9 or newer. No pip installs.
 - Strictly offline. No network calls, no telemetry, nothing uploaded.
@@ -26,6 +26,12 @@ A free, local-first, open-source checker for signs of **ARTEX** and similar agen
     # Run the tests
     python3 -m unittest discover -s tests -v
 
+    # Live triage only: running process command lines and listening TCP ports
+    python3 artex_guard.py --live
+
+    # File scan and live triage together
+    python3 artex_guard.py --live /var/log /etc
+
     # Check the tool itself has not been modified
     python3 artex_guard.py --verify-self
 
@@ -44,6 +50,7 @@ A free, local-first, open-source checker for signs of **ARTEX** and similar agen
 
 | Option | Default | What it does |
 |---|---|---|
+| --live | off | Read-only live triage of running process command lines and listening TCP ports. Can be used on its own or with paths |
 | --json | off | Machine readable output with findings and scan stats |
 | --severity low, medium or high | low | Only show findings at or above this level |
 | --rules PATH | artex_guard/rules/indicators.json | Use a different rules file |
@@ -89,6 +96,19 @@ Every rule lives in artex_guard/rules/indicators.json (bundled inside the packag
 - Exposed consoles: console title, container images and default ports, as listed above.
 - Behavioural bursts: 50 or more timestamped lines within 10 minutes (Huntress saw 82 commands in one 10-minute interval), large untimestamped shell histories that also contain another suspicious signal, repetitive test output such as Write-Output OKQUOTED, leaked delimiters such as echo ==EC2==, and several numbered web scripts in one folder (Microsoft).
 - MCP and agent configs: a generic low-severity check for MCP servers that launch a shell, download and run remote code, or reference an ARTEX default port. No public ARTEX MCP config IOC was found, so this is a hardening hint only.
+
+## Live triage with --live (v0.3)
+
+--live adds a read-only check of what is running right now, so an active ARTEX-style process or listener can still be spotted when logs or files were wiped.
+
+- Processes: each running process's command line, process name and executable path are checked against the existing file name and string indicators in artex_guard/rules/indicators.json. No new indicators are added. The port rules and the low-severity Norma user agent rule are left out of process matching because they are written for logs and configs, or too common on command lines.
+- Listening ports: TCP sockets in the LISTEN state are checked against the public ARTEX ports 8787, 8788 and 8790. A listener on all interfaces or a specific non-loopback address is reported at medium (IOC-PORT-001), and a loopback-only listener at low (IOC-PORT-002), matching the file scan. Where the operating system lets your user see it, the owning process ID and name are shown.
+- Linux: reads /proc/<pid>/cmdline, /proc/<pid>/comm and /proc/<pid>/exe, plus /proc/net/tcp and /proc/net/tcp6, directly. No helper programs are run.
+- macOS and BSD: runs the fixed commands ps -eo pid=,comm=,args= and lsof -nP -iTCP -sTCP:LISTEN without a shell, with a 5 second timeout. If either tool is missing or not allowed, a warning is shown and the rest of the check still runs.
+- Self-exclusion: ARTEX Guard skips its own process, and its direct parent only when that parent is itself an ARTEX Guard invocation.
+- Permissions: processes you are not allowed to inspect are counted as unreadable and reported in a warning, not treated as an error. Other users' processes often hide their executable path and open files from unprivileged users, so run with suitable permissions if you need full coverage.
+- Output: findings use paths such as process:1234 (name) and listen:tcp 0.0.0.0:8787. The summary shows how many processes were inspected and how many listening TCP sockets were checked. JSON output adds a "live" section. Terminal control characters in process data are escaped like the rest of the output.
+- Honest limit: --live does not read raw process memory, does not inspect loaded libraries or open files beyond socket owners, and is a snapshot, so short-lived processes can be missed. Ports 8787, 8788 and 8790 can be used by unrelated software, so a port hit is a lead to check, not proof.
 
 ## Hardening in v0.2
 
@@ -141,13 +161,13 @@ ARTEX Guard only reports what it sees. It never deletes, quarantines or modifies
 - Operators can rename files and change user agents, so a clean result does not prove a system is safe.
 - Burst detection only looks at shell history files, and needs timestamps (zsh extended history or bash history timestamps). Command bursts recorded only in EDR, process or web logs are not detected. A large history without timestamps is only flagged when it also contains another suspicious signal.
 - Heuristic thresholds are sensible defaults, not tuned on real incidents. Baseline them on your own systems.
-- It does not scan memory, running processes or live network connections.
+- It does not scan memory. With --live it checks running process command lines, names and executable paths, and listening TCP ports, but not process memory or established connections.
 
 ## Project layout
 
     artex-guard/
       artex_guard.py          launcher
-      artex_guard/            package: scanner.py, cli.py, integrity.py, __main__.py
+      artex_guard/            package: scanner.py, cli.py, integrity.py, live.py, __main__.py
       artex_guard/rules/indicators.json   indicators, heuristics and SHA-256 hashes (bundled)
       MANIFEST.sha256         SHA-256 of the core files for --verify-self
       tools_build_rules.py    regenerates artex_guard/rules/indicators.json
