@@ -1,5 +1,7 @@
 # ARTEX Guard v0.3
 
+[![CI](https://github.com/andymunro-gif/artex-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/andymunro-gif/artex-guard/actions/workflows/ci.yml)
+
 A free, local-first, open-source checker for signs of **ARTEX** and similar agentic AI attack frameworks. It reads files, logs, shell histories and agent or MCP configs on your own machine, and with --live it also checks running process command lines and listening TCP ports, and reports anything that matches publicly reported ARTEX indicators or behaviours.
 
 - Standard library Python 3.9 or newer. No pip installs.
