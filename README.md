@@ -58,7 +58,7 @@ A free, local-first, open-source checker for signs of **ARTEX** and similar agen
 | --rules PATH | artex_guard/rules/indicators.json | Use a different rules file |
 | --max-files N | 20000 | Stop walking after this many files |
 | --max-depth N | 25 | Maximum folder depth |
-| --max-scan-bytes N | 52428800 | Maximum bytes of text scanned per file, streamed in 1 MB chunks with a 4 KB overlap (--max-bytes is kept as an alias) |
+| --max-scan-bytes N | 52428800 | Maximum bytes of text scanned per file (decompressed bytes for .gz logs), streamed in 1 MB chunks with a 4 KB overlap (--max-bytes is kept as an alias) |
 | --verify-self | | Check core files against MANIFEST.sha256 (exit 0 intact, 2 missing or modified) |
 | --verify-manifest PATH | | Check core files against a manifest kept elsewhere, for example on read-only or offline media |
 | --write-manifest | | Rewrite MANIFEST.sha256 after a legitimate update (tools_build_rules.py also does this) |
@@ -83,7 +83,7 @@ Every rule lives in artex_guard/rules/indicators.json (bundled inside the packag
 - verified_public_ioc: a fixed indicator copied from a named public source, with the exact source URL.
 - behavioural_heuristic: a pattern based on behaviour described in public reports, not a fixed IOC.
 
-ARTEX Guard v0.3.2 includes 35 public indicators. Three of them come from [VulnCheck's 21 December 2026 report](https://www.vulncheck.com/blog/hunting-for-artex): the nvidia-smi -L || echo NO_NVSMI GPU check command, the Artx#2026wp marker, and a rule covering 36 reported source IP addresses. Some of those addresses are shared infrastructure, so an IP match on its own is only a lead.
+ARTEX Guard v0.3.3 includes 35 public indicators. Three of them come from [VulnCheck's 21 December 2026 report](https://www.vulncheck.com/blog/hunting-for-artex): the nvidia-smi -L || echo NO_NVSMI GPU check command, the Artx#2026wp marker, and a rule covering 36 reported source IP addresses. Some of those addresses are shared infrastructure, so an IP match on its own is only a lead.
 
 ### Public markers kept from the reports
 
@@ -100,6 +100,15 @@ ARTEX Guard v0.3.2 includes 35 public indicators. Three of them come from [VulnC
 - Exposed consoles: console title, container images and default ports, as listed above.
 - Behavioural bursts: 50 or more timestamped lines within 10 minutes (Huntress saw 82 commands in one 10-minute interval), large untimestamped shell histories that also contain another suspicious signal, repetitive test output such as Write-Output OKQUOTED, leaked delimiters such as echo ==EC2==, and several numbered web scripts in one folder (Microsoft).
 - MCP and agent configs: a generic low-severity check for MCP servers that launch a shell, download and run remote code, or reference an ARTEX default port. No public ARTEX MCP config IOC was found, so this is a hardening hint only.
+
+## Rotated gzip logs (v0.3.3)
+
+ARTEX Guard automatically scans single-file gzip logs such as `/var/log/auth.log.1.gz`. The `.gz` extension is recognised regardless of case. Decompressed content goes through the same streaming decoder, indicator checks and behavioural heuristics as plain logs, including rotated shell histories. File name indicators check both the compressed file name and the name without `.gz`. SHA-256 checks still use the original compressed file on disk.
+
+- Gzip logs use the same safe file opening and regular-file checks as other files. Symlinks are not followed by default, and named pipes and devices are skipped.
+- Gzip-bomb protection: decompression stops at `--max-scan-bytes` (also `--max-bytes`), 50 MB per file by default. Reaching this cap records a warning that the gzip stream was truncated. A file whose decompressed size is exactly the cap also produces this conservative warning.
+- Corrupt or truncated gzip files produce a warning. Content already decompressed is still checked, and the scan continues with other files.
+- `.tar.gz` archives are skipped with a warning. Multi-file archives are not unpacked, and nothing is extracted to disk.
 
 ## Live triage with --live (v0.3)
 
@@ -169,6 +178,7 @@ ARTEX Guard only reports what it sees. It never deletes, quarantines or modifies
 - Operators can rename files and change user agents, so a clean result does not prove a system is safe.
 - Burst detection only looks at shell history files, and needs timestamps (zsh extended history or bash history timestamps). Command bursts recorded only in EDR, process or web logs are not detected. A large history without timestamps is only flagged when it also contains another suspicious signal.
 - Heuristic thresholds are sensible defaults, not tuned on real incidents. Baseline them on your own systems.
+- It does not parse raw binary Windows `.evtx` event logs. Export those events to text before scanning. Only single-file `.gz` logs are decompressed; `.tar.gz` and other multi-file archives are not unpacked.
 - It does not scan memory. With --live it checks running process command lines, names and executable paths, and listening TCP ports, but not process memory or established connections.
 
 ## Project layout

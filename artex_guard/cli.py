@@ -39,7 +39,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--max-files", type=int, default=DEFAULT_MAX_FILES, help=f"stop after this many files (default {DEFAULT_MAX_FILES})")
     p.add_argument("--max-depth", type=int, default=DEFAULT_MAX_DEPTH, help=f"maximum folder depth (default {DEFAULT_MAX_DEPTH})")
     p.add_argument("--max-scan-bytes", "--max-bytes", dest="max_scan_bytes", type=int, default=DEFAULT_MAX_SCAN_BYTES,
-                   help=f"maximum bytes of text scanned per file (default {DEFAULT_MAX_SCAN_BYTES}); --max-bytes is an alias")
+                   help=f"maximum bytes of text scanned per file, counted after decompression for .gz logs (default {DEFAULT_MAX_SCAN_BYTES}); --max-bytes is an alias")
     p.add_argument("--max-hash-mb", type=int, default=DEFAULT_MAX_HASH_BYTES // (1024 * 1024), help="skip SHA-256 for files larger than this many MB")
     p.add_argument("--follow-symlinks", action="store_true", help="follow symlinks (loops are still detected and skipped)")
     p.add_argument("--burst-lines", type=int, default=None, help="timestamped lines within 10 minutes that count as a burst (default 50)")

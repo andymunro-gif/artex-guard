@@ -2,6 +2,16 @@
 
 All notable changes to ARTEX Guard are listed here.
 
+## v0.3.3 (27 Dec 2026)
+
+Safe scanning of rotated gzip logs:
+
+- Added streaming scans for single-file `.gz` logs, with case-insensitive extension matching. Decompressed logs use the same decoding, indicators and behavioural heuristics as plain logs, including rotated shell histories.
+- Gzip files use the existing hardened file opening, regular-file checks and raw-file SHA-256 checks.
+- Decompressed content is capped per file by `--max-scan-bytes` / `--max-bytes` to protect against gzip bombs. Reaching the cap, or finding a corrupt or truncated gzip file, records a warning.
+- `.tar.gz` archives are skipped and never unpacked. Raw binary Windows `.evtx` event logs are still not parsed.
+- Added tests/test_gzip.py and updated MANIFEST.sha256.
+
 ## v0.3.2 (27 Dec 2026)
 
 New indicators from VulnCheck:

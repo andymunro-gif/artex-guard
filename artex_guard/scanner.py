@@ -9,12 +9,14 @@ Design notes
 """
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
 import re
 import stat
 import errno
+import zlib
 from collections import defaultdict
 from dataclasses import dataclass, field, asdict
 from datetime import datetime
@@ -90,6 +92,14 @@ MCP_CONFIG_NAMES = re.compile(r"(mcp[^/\\]{0,250}\.json|claude_desktop_config\.j
 SHELL_LAUNCH = re.compile(r'"(command|cmd)"\s*:\s*"(bash|sh|zsh|cmd|cmd\.exe|powershell|pwsh)"', re.I)
 REMOTE_CODE = re.compile(r"(curl|wget|iwr|Invoke-WebRequest)[^\"|]{0,2000}\|\s*(bash|sh|iex)|base64\s+(-d|--decode)", re.I)
 ARTEX_PORT = re.compile(r":(8787|8788|8790)\b")
+
+
+def _is_tar_gz(name: str) -> bool:
+    return name.lower().endswith(".tar.gz")
+
+
+def _is_gzip_log(name: str) -> bool:
+    return name.lower().endswith(".gz") and not _is_tar_gz(name)
 
 
 @dataclass
@@ -322,6 +332,9 @@ class Scanner:
             self.stats.skipped_special += 1
             self.stats.warnings.append(f"skipped non-regular file: {path}")
             return
+        if _is_tar_gz(name):
+            self.stats.warnings.append(f"skipped archive: {path} (.tar.gz archives are not unpacked)")
+            return
         fh, st = self._open(path)
         if fh is None:
             return
@@ -338,7 +351,24 @@ class Scanner:
             except OSError:
                 return
             self.stats.files_scanned += 1
-            self._scan_stream(path, name, fh, st.st_size)
+            if _is_gzip_log(name):
+                self._scan_gzip(path, name, fh, st.st_size)
+            else:
+                self._scan_stream(path, name, fh, st.st_size)
+
+    def _scan_gzip(self, path: str, name: str, fh, size: int):
+        """Decompress a single gzip log from the already opened, verified file handle."""
+        try:
+            # Python's gzip reader treats a completely empty file as an empty stream.
+            if not fh.read(1):
+                self.stats.warnings.append(f"corrupt or truncated gzip file {path}: file is empty")
+                return
+            fh.seek(0)
+            with gzip.GzipFile(fileobj=fh, mode="rb") as gz:
+                stream = _BoundedGzip(self, path, gz)
+                self._scan_stream(path, name, stream, size)
+        except (OSError, EOFError, zlib.error) as exc:
+            self.stats.warnings.append(f"corrupt or truncated gzip file {path}: {exc}")
 
     # --------------------------------------------------------- streaming decode
     def _scan_stream(self, path: str, name: str, fh, size: int):
@@ -370,6 +400,11 @@ class Scanner:
         while not eof:
             budget = self.max_scan_bytes - consumed
             if budget <= 0:
+                # A gzip cap of one to four bytes can be reached by the initial header read.
+                if pending_bytes and isinstance(fh, _BoundedGzip):
+                    self.stats.bytes_read += len(pending_bytes)
+                    state.feed(pending_bytes.replace(b"\x00", b"").decode("utf-8", errors="replace"))
+                    pending_bytes = b""
                 # Peek one byte to see whether anything is left unscanned.
                 if fh.read(1):
                     self.stats.truncated_files += 1
@@ -469,7 +504,11 @@ class Scanner:
             applies = rule.get("applies_to", "name")
             if is_dir and applies != "any":
                 continue
-            if rule["_re"].search(name):
+            matched = rule["_re"].search(name)
+            if not matched and not is_dir and _is_gzip_log(name):
+                # Also recognise the original name, for example i1234.sh.gz.
+                matched = rule["_re"].search(name[:-3])
+            if matched:
                 self.findings.append(_make_finding(rule, path, None, ("folder " if is_dir else "file ") + name))
 
     def _heur(self, rule_id):
@@ -517,6 +556,58 @@ def _guess_utf16(data: bytes):
     return None
 
 
+class _BoundedGzip:
+    """Bounded decompressed reads. The caller owns and closes the underlying files."""
+
+    def __init__(self, scanner: Scanner, path: str, gz):
+        self.scanner = scanner
+        self.path = path
+        self.gz = gz
+        self.limit = max(0, scanner.max_scan_bytes)
+        self.decompressed_bytes = 0
+        self.stopped = False
+
+    def _warn_cap(self):
+        self.stopped = True
+        self.scanner.stats.truncated_files += 1
+        self.scanner._limit(
+            "max_scan_bytes",
+            f"gzip stream {self.path} truncated at the byte cap of {self.limit} decompressed bytes, "
+            "any remaining content was NOT scanned")
+
+    def read(self, size: int) -> bytes:
+        if size is None or size < 0:
+            raise ValueError("gzip reads require a bounded chunk size")
+        if self.stopped or size == 0:
+            return b""
+        remaining = self.limit - self.decompressed_bytes
+        if remaining <= 0:
+            self._warn_cap()
+            return b""
+        wanted = min(size, remaining, CHUNK_BYTES)
+        parts = []
+        got = 0
+        try:
+            while got < wanted:
+                # read1 returns available data without decompressing past the requested size,
+                # and lets us keep earlier data if a later part of the stream is damaged.
+                part = self.gz.read1(wanted - got)
+                if not part:
+                    self.stopped = True
+                    break
+                parts.append(part)
+                got += len(part)
+                self.decompressed_bytes += len(part)
+        except (OSError, EOFError, zlib.error) as exc:
+            self.stopped = True
+            self.scanner.stats.warnings.append(
+                f"corrupt or truncated gzip file {self.path}: {exc}; "
+                "only content decompressed before the error was scanned")
+        if not self.stopped and self.decompressed_bytes >= self.limit:
+            self._warn_cap()
+        return b"".join(parts)
+
+
 class _LineState:
     """Turns decoded text chunks into lines and runs content rules and heuristics on each line.
 
@@ -550,6 +641,13 @@ class _LineState:
         self.is_history = bool(SHELL_HISTORY_NAME.search(name))
         self.mcp_reasons = []
         self.is_mcp = bool(MCP_CONFIG_NAMES.search(name))
+        if _is_gzip_log(name):
+            original = name[:-3]
+            # Rotated histories such as .bash_history.1.gz or .bash_history-20261227.gz.
+            history_name = re.sub(r"(?:\.\d+|-(?:\d{8}|\d{4}-\d{2}-\d{2}))$", "", original)
+            self.is_history = self.is_history or bool(
+                SHELL_HISTORY_NAME.search(original) or SHELL_HISTORY_NAME.search(history_name))
+            self.is_mcp = self.is_mcp or bool(MCP_CONFIG_NAMES.search(original))
 
     def note_encoding(self, enc):
         self.encodings.append(enc)
