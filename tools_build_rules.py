@@ -21,6 +21,8 @@ CROWDSTRIKE = "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-
 WIZ_INTENT = "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn"
 ARTEX_SRC = "https://github.com/BaaRai/ARTEX"
 VULNCHECK = "https://www.vulncheck.com/blog/hunting-for-artex"
+SOCRADAR = "https://socradar.io/research/artex-agents-us-government-networks/"
+SOCRADAR_SRC = "SOCRadar Threat Research Unit, ARTEX Agents Against U.S. Government Networks (23 December 2026)"
 
 V = "verified_public_ioc"
 H = "behavioural_heuristic"
@@ -209,6 +211,64 @@ indicators.append(ct(
     "VulnCheck: 36 source IPs carried ARTEX markers in canary traffic between 29 Oct and 15 Dec 2026. "
     "Includes shared infrastructure (two Tor exits and three Cloudflare egress addresses) and cloud hosts, "
     "and addresses get reused, so an IP match on its own is a lead, not proof. Medium severity."))
+
+# ---- SOCRadar Threat Research Unit, 23 Dec 2026 ------------------------------
+# All variable parts are bounded, and no pattern uses nested repetition.
+_SR_START = r"(?<![A-Za-z0-9_-])"
+_SR_END = r"(?![A-Za-z0-9_-])(?!\.[A-Za-z0-9_])"
+_SR_SHELLS = r"artx877(?:v\.ashx|s?\.aspx)"
+_SR_PROBE_4954 = r"artex4954-[A-Za-z0-9._-]{1,64}"
+_SR_PROBE_29282 = r"artex29282[A-Za-z0-9._-]{0,64}\.aspx"
+
+def sr_ct(id, pattern, title, note, flags="i"):
+    return ct(id, pattern, "high", title, SOCRADAR_SRC, SOCRADAR, note, flags=flags)
+
+def sr_fn(id, pattern, title, note, applies="name"):
+    return fn(id, pattern, "high", title, SOCRADAR_SRC, SOCRADAR, note, applies=applies)
+
+indicators.extend([
+    sr_ct("IOC-UA-003",
+          r"(?<![A-Za-z0-9_-])artex-(?:shodan|fofa)-skill/1\.0(?![A-Za-z0-9_-])(?!\.[A-Za-z0-9_])",
+          "ARTEX Shodan or FOFA recon skill user agent",
+          "SOCRadar: artex-shodan-skill/1.0 and artex-fofa-skill/1.0 user agents used by ARTEX recon skills.",
+          flags=""),
+    sr_fn("IOC-NAME-014", "^" + _SR_SHELLS + "$",
+          "ARTEX IIS web shell file artx877",
+          "SOCRadar: artx877v.ashx, artx877.aspx and artx877s.aspx web shells and variants."),
+    sr_ct("IOC-STR-015", _SR_START + _SR_SHELLS + _SR_END,
+          "ARTEX IIS web shell artx877 in content",
+          "SOCRadar: artx877v.ashx, artx877.aspx and artx877s.aspx web shells and variants seen in logs or commands."),
+    sr_fn("IOC-NAME-015", "^" + _SR_PROBE_4954 + "$",
+          "ARTEX probe file artex4954",
+          "SOCRadar: agent-planted probe files named artex4954-*. The suffix is limited to 1 to 64 characters."),
+    sr_ct("IOC-STR-016", _SR_START + _SR_PROBE_4954 + r"(?![A-Za-z0-9._-])",
+          "ARTEX probe file artex4954 in content",
+          "SOCRadar: agent-planted probe files named artex4954-*. The suffix is limited to 1 to 64 characters."),
+    sr_fn("IOC-NAME-016", "^" + _SR_PROBE_29282 + "$",
+          "ARTEX probe file artex29282",
+          "SOCRadar: agent-planted probe files named artex29282*.aspx, with up to 64 characters before the extension."),
+    sr_ct("IOC-STR-017", _SR_START + _SR_PROBE_29282 + _SR_END,
+          "ARTEX probe file artex29282 in content",
+          "SOCRadar: agent-planted probe files named artex29282*.aspx, with up to 64 characters before the extension."),
+    sr_ct("IOC-STR-018", r"\bROLE_ZZPENTEST[0-9]{0,8}\b",
+          "ARTEX agent-created role ROLE_ZZPENTEST",
+          "SOCRadar: agent-created role pattern ROLE_ZZPENTEST<digits>."),
+    sr_ct("IOC-STR-019", r"\bzzpentest[a-zA-Z0-9_-]{0,32}\b",
+          "ARTEX agent-created account zzpentest",
+          "SOCRadar: agent-created account pattern zzpentest<digits>."),
+    sr_ct("IOC-STR-020", r"\bpentest-i\d{1,8}\b",
+          "ARTEX agent-created account pentest-i<digits>",
+          "SOCRadar: agent-created accounts such as pentest-i930. Plain pentest does not match."),
+    sr_ct("IOC-STR-021", r"\bartexi\d{1,8}\b",
+          "ARTEX agent-created account artexi<digits>",
+          "SOCRadar: agent-created account pattern artexi<digits>. Plain artex does not match."),
+    sr_fn("IOC-NAME-017", r"^artexrune8437f3$",
+          "Malicious WordPress plugin artexrune8437f3",
+          "SOCRadar: malicious WordPress plugin named artexrune8437f3.", applies="any"),
+    sr_ct("IOC-STR-022", r"\bartexrune8437f3\b",
+          "Malicious WordPress plugin artexrune8437f3 in content",
+          "SOCRadar: malicious WordPress plugin named artexrune8437f3."),
+])
 
 # ---- Behavioural heuristics ---------------------------------------------------
 heuristics = [

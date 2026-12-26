@@ -2,6 +2,19 @@
 
 All notable changes to ARTEX Guard are listed here.
 
+## v0.3.4 (27 Dec 2026)
+
+New indicators from SOCRadar:
+
+- Added thirteen high severity indicators from SOCRadar Threat Research Unit's 23 December 2026 report (https://socradar.io/research/artex-agents-us-government-networks/), bringing the total from 35 to 48.
+- IOC-UA-003 detects the artex-shodan-skill/1.0 and artex-fofa-skill/1.0 recon user agents.
+- IOC-NAME-014, IOC-NAME-015 and IOC-NAME-016 detect the artx877 IIS web shells and the artex4954 and artex29282 probe files by file name. IOC-STR-015, IOC-STR-016 and IOC-STR-017 detect the same files in log content.
+- IOC-STR-018, IOC-STR-019, IOC-STR-020 and IOC-STR-021 detect agent-created roles and accounts: ROLE_ZZPENTEST, zzpentest, pentest-i<digits> and artexi<digits>.
+- IOC-NAME-017 and IOC-STR-022 detect the malicious WordPress plugin artexrune8437f3 by folder or file name and in content.
+- Variable parts of the new patterns have bounded lengths. All new indicators are also checked in --live.
+- No rules were added for the bare rebrand names ARTEX MX or SHRIKE, because they are too generic.
+- Added tests/test_socradar.py and updated MANIFEST.sha256.
+
 ## v0.3.3 (27 Dec 2026)
 
 Safe scanning of rotated gzip logs:

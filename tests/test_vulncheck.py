@@ -55,7 +55,7 @@ class TestVulnCheckRulesPresent(unittest.TestCase):
             self.assertEqual(rules[rid]["source_url"], VULNCHECK)
             self.assertEqual(rules[rid]["kind"], "verified_public_ioc")
             self.assertEqual(rules[rid]["match"], "content_regex")
-        self.assertEqual(len(rules), 35)
+        self.assertEqual(len(rules), 48)
 
     def test_ip_rule_lists_exactly_the_36_published_ips(self):
         pattern = rules_by_id()["IOC-NET-004"]["pattern"]

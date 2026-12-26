@@ -406,7 +406,7 @@ class TestLiveCLI(LiveTestCase):
 
     def test_version_is_0_3_1(self):
         from artex_guard import __version__
-        self.assertEqual(__version__, "0.3.3")
+        self.assertEqual(__version__, "0.3.4")
         code, out, _ = run_cli("--verify-self", "--json")
         self.assertEqual(code, 0, out)
         with open(os.path.join(ROOT, "MANIFEST.sha256"), encoding="utf-8") as fh:

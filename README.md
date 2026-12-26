@@ -83,7 +83,9 @@ Every rule lives in artex_guard/rules/indicators.json (bundled inside the packag
 - verified_public_ioc: a fixed indicator copied from a named public source, with the exact source URL.
 - behavioural_heuristic: a pattern based on behaviour described in public reports, not a fixed IOC.
 
-ARTEX Guard v0.3.3 includes 35 public indicators. Three of them come from [VulnCheck's 21 December 2026 report](https://www.vulncheck.com/blog/hunting-for-artex): the nvidia-smi -L || echo NO_NVSMI GPU check command, the Artx#2026wp marker, and a rule covering 36 reported source IP addresses. Some of those addresses are shared infrastructure, so an IP match on its own is only a lead.
+ARTEX Guard v0.3.4 includes 48 public indicators. Three of them come from [VulnCheck's 21 December 2026 report](https://www.vulncheck.com/blog/hunting-for-artex): the nvidia-smi -L || echo NO_NVSMI GPU check command, the Artx#2026wp marker, and a rule covering 36 reported source IP addresses. Some of those addresses are shared infrastructure, so an IP match on its own is only a lead.
+
+Thirteen rules come from [SOCRadar Threat Research Unit's 23 December 2026 report](https://socradar.io/research/artex-agents-us-government-networks/). They cover ARTEX recon user agents, IIS web shells and probe files (by file name and in log content), agent-created roles and accounts, and the malicious WordPress plugin artexrune8437f3 (by folder name and in content).
 
 ### Public markers kept from the reports
 
@@ -159,6 +161,7 @@ ARTEX Guard automatically scans single-file gzip logs such as `/var/log/auth.log
 - Censys: https://censys.com/blog/artex-agentic-asbestos/
 - Vectoral: https://vectoral.com/blog/inside-artex
 - VulnCheck (Patrick Garrity), Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence (21 December 2026): https://www.vulncheck.com/blog/hunting-for-artex
+- SOCRadar Threat Research Unit, ARTEX Agents Against U.S. Government Networks (23 December 2026): https://socradar.io/research/artex-agents-us-government-networks/
 
 Several indicators were read through the ThreatDefence CSV, which records the original publisher and URL for each row. Those rules are labelled "via ThreatDefence indicator list". The Google, Wiz, FBI, Eye Security, CrowdStrike and Censys pages were not fetched directly for v0.1.
 
