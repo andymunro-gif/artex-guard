@@ -2,6 +2,17 @@
 
 All notable changes to ARTEX Guard are listed here.
 
+## v0.3.2 (27 Dec 2026)
+
+New indicators from VulnCheck:
+
+- Added three indicators from VulnCheck's 21 December 2026 report (https://www.vulncheck.com/blog/hunting-for-artex), bringing the total from 32 to 35.
+- IOC-STR-013 (high) detects the nvidia-smi -L || echo NO_NVSMI GPU check command. Plain nvidia-smi -L does not trigger it.
+- IOC-STR-014 (high) detects the Artx#2026wp WordPress admin password reset marker.
+- IOC-NET-004 (medium) detects 36 reported source IP addresses, matched only as whole addresses. Some are shared infrastructure, so an IP match is a lead, not proof.
+- All three new indicators are also checked against process command lines in --live.
+- Added tests/test_vulncheck.py and updated MANIFEST.sha256.
+
 ## v0.3.1 (22 Dec 2026)
 
 Windows support for --live:

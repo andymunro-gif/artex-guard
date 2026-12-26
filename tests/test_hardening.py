@@ -457,7 +457,7 @@ class TestBundledRules(unittest.TestCase):
             rules = scanner.load_rules()
         finally:
             builtins.open = saved
-        self.assertEqual(len(rules["indicators"]), 32)
+        self.assertEqual(len(rules["indicators"]), 35)
 
 
 if __name__ == "__main__":

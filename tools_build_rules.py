@@ -20,6 +20,7 @@ EYE = "https://labs.eye.security/how-we-defended-against-an-ai-driven-attack/"
 CROWDSTRIKE = "https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/"
 WIZ_INTENT = "https://www.wiz.io/blog/agentic-offensive-frameworks-intent-ids-artex-cairn"
 ARTEX_SRC = "https://github.com/BaaRai/ARTEX"
+VULNCHECK = "https://www.vulncheck.com/blog/hunting-for-artex"
 
 V = "verified_public_ioc"
 H = "behavioural_heuristic"
@@ -132,10 +133,82 @@ indicators = [
        "https://censys.com/blog/artex-agentic-asbestos/",
        "Console default 8787, also 8790, 443 and 80 (" + VECTORAL + "). 8788 is the unauthenticated recording proxy. "
        "Ports can be shared by other software, so medium."),
+    # ---- VulnCheck canary telemetry, 21 Dec 2026 --------------------------------
+    ct("IOC-STR-013", r"\bnvidia-smi\s+-L\s+\|\|\s+echo\s+[\x22']?NO_NVSMI\b", "high",
+       "ARTEX GPU check canary command nvidia-smi -L || echo NO_NVSMI",
+       "VulnCheck (Patrick Garrity), Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence",
+       VULNCHECK,
+       "VulnCheck: several Ray jobs submitted by ARTEX operators harvested LLM API keys and checked for GPUs with "
+       "nvidia-smi -L || echo NO_NVSMI. Plain nvidia-smi or nvidia-smi -L on its own does not match."),
+    ct("IOC-STR-014", r"Artx#2026wp", "high", "WordPress admin password reset marker Artx#2026wp",
+       "VulnCheck (Patrick Garrity), Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence",
+       VULNCHECK,
+       "VulnCheck: two WordPress hits on 14 Dec 2026 (156.243.226.127 and 13.208.246.26) reset the site admin "
+       "password to Artx#2026wp. Matched case sensitively, as published."),
+
     ct("IOC-PORT-002", r"127\.0\.0\.1:(8787|8788|8790)\b", "low", "ARTEX default port on loopback",
        "Censys (8787); ThreatDefence source review (8788); Vectoral (8790)",
        "https://censys.com/blog/artex-agentic-asbestos/", "Loopback only, so low severity."),
 ]
+
+# 36 source IPs whose traffic carried ARTEX markers, published in the "IP IOCs" table of the
+# VulnCheck post above. VulnCheck notes none of them were on the public IOC lists it checked.
+# Copied from that table as published on 21 Dec 2026.
+VULNCHECK_IPS = [
+    '193.29.139.210',
+    '5.83.129.90',
+    '5.83.129.153',
+    '156.146.38.167',
+    '103.125.233.55',
+    '130.12.6.88',
+    '68.115.218.87',
+    '144.31.221.127',
+    '66.42.81.86',
+    '107.175.209.73',
+    '210.0.244.5',
+    '154.64.246.87',
+    '18.162.45.98',
+    '18.166.15.165',
+    '43.198.207.208',
+    '8.218.73.74',
+    '43.198.88.220',
+    '192.42.116.64',
+    '171.25.193.79',
+    '5.255.125.94',
+    '191.217.210.48',
+    '168.144.161.93',
+    '103.31.210.168',
+    '147.90.205.97',
+    '107.170.5.164',
+    '167.99.154.239',
+    '69.33.88.36',
+    '13.143.63.250',
+    '172.69.48.218',
+    '104.23.243.212',
+    '104.22.24.146',
+    '156.243.226.127',
+    '13.208.246.26',
+    '64.188.91.99',
+    '51.17.164.127',
+    '77.239.124.140',
+]
+
+
+def ip_pattern(ips):
+    """Match any listed IPv4 address only on address boundaries, so 1.2.3.4 does not match
+    11.2.3.4, 1.2.3.45 or a longer dotted number such as 1.2.3.4.5. A sentence-ending dot is fine."""
+    alts = "|".join(ip.replace(".", r"\.") for ip in ips)
+    return r"(?<![\d.])(?:" + alts + r")(?!\d)(?!\.\d)"
+
+
+indicators.append(ct(
+    "IOC-NET-004", ip_pattern(VULNCHECK_IPS), "medium",
+    "Source IP from the VulnCheck ARTEX canary list (36 IPs)",
+    "VulnCheck (Patrick Garrity), Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence",
+    VULNCHECK,
+    "VulnCheck: 36 source IPs carried ARTEX markers in canary traffic between 29 Oct and 15 Dec 2026. "
+    "Includes shared infrastructure (two Tor exits and three Cloudflare egress addresses) and cloud hosts, "
+    "and addresses get reused, so an IP match on its own is a lead, not proof. Medium severity."))
 
 # ---- Behavioural heuristics ---------------------------------------------------
 heuristics = [

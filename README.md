@@ -83,6 +83,8 @@ Every rule lives in artex_guard/rules/indicators.json (bundled inside the packag
 - verified_public_ioc: a fixed indicator copied from a named public source, with the exact source URL.
 - behavioural_heuristic: a pattern based on behaviour described in public reports, not a fixed IOC.
 
+ARTEX Guard v0.3.2 includes 35 public indicators. Three of them come from [VulnCheck's 21 December 2026 report](https://www.vulncheck.com/blog/hunting-for-artex): the nvidia-smi -L || echo NO_NVSMI GPU check command, the Artx#2026wp marker, and a rule covering 36 reported source IP addresses. Some of those addresses are shared infrastructure, so an IP match on its own is only a lead.
+
 ### Public markers kept from the reports
 
 - File names: artex-probe- (Google Threat Intelligence Group), artx_ and artx*.ps1 (Huntress), zz*.jsp (Huntress), zz plus intent number names and the zz9911probe staging folder (Microsoft, SerDia supply chain report), zz201_136494 style names (Huntress), the artx5v folder (CrowdStrike), and i plus number scripts such as i34211_check.sh, which look like ARTEX intent IDs (Huntress, Wiz).
@@ -147,6 +149,7 @@ Every rule lives in artex_guard/rules/indicators.json (bundled inside the packag
 - CrowdStrike: https://www.crowdstrike.com/en-us/blog/vapor-panda-uses-artex-to-scale-global-campaign/
 - Censys: https://censys.com/blog/artex-agentic-asbestos/
 - Vectoral: https://vectoral.com/blog/inside-artex
+- VulnCheck (Patrick Garrity), Hunting for Agentic Offensive Frameworks in VulnCheck Canary Intelligence (21 December 2026): https://www.vulncheck.com/blog/hunting-for-artex
 
 Several indicators were read through the ThreatDefence CSV, which records the original publisher and URL for each row. Those rules are labelled "via ThreatDefence indicator list". The Google, Wiz, FBI, Eye Security, CrowdStrike and Censys pages were not fetched directly for v0.1.
 
